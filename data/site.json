@@ -1,14 +1,14 @@
 {
   "_note": "Page settings for the portfolio site (hero, stats, about cards, case study). Project, job and skill content lives in portfolio.json; build.py merges both.",
   "typed_roles": [
-    "Data Analyst",
     "Data Engineer",
-    "Dashboard builder",
-    "Pipeline builder"
+    "AI Engineer",
+    "Pipeline builder",
+    "Analytics engineer"
   ],
   "availability": [
     "Full-time from May 2027",
-    "Data analyst · BI · Data engineering",
+    "Data engineering · AI engineering · Analytics",
     "Toronto & the GTA"
   ],
   "card_label": [
@@ -36,24 +36,24 @@
   "about_title": "From messy data to decisions",
   "focus": [
     {
-      "icon": "chart",
-      "title": "Analytics & BI",
-      "text": "SQL analysis, dashboards people actually use, and reports that say what's safe to act on."
-    },
-    {
       "icon": "pipe",
       "title": "Data engineering",
       "text": "API ingestion, idempotent loads, data-quality checks, tests and scheduled pipelines."
     },
     {
+      "icon": "bot",
+      "title": "AI engineering",
+      "text": "Retrieval-augmented assistants and tool-limited agents, measured with test questions and guardrails."
+    },
+    {
+      "icon": "chart",
+      "title": "Analytics & BI",
+      "text": "SQL analysis, dashboards people actually use, and reports that say what's safe to act on."
+    },
+    {
       "icon": "spark",
       "title": "ML & statistics",
       "text": "Forecasting, bootstrap uncertainty, A/B tests and honest model evaluation."
-    },
-    {
-      "icon": "bot",
-      "title": "AI tools",
-      "text": "Retrieval-augmented assistants and tool-using agents with guardrails."
     }
   ],
   "interests": "Canadian public data, everyday questions that turn into projects, and explaining numbers to people who don't work with data.",
@@ -166,6 +166,48 @@
         "FastAPI service in Docker with a 500-user load test in CI",
         "Epineuron: 6-metric dashboard, monthly reporting 3 hours → 45 minutes"
       ]
+    }
+  ],
+  "role_fit": [
+    {
+      "need": "SQL & data modelling",
+      "status": "strong",
+      "proof": "PostgreSQL warehouse with versioned migrations (York Degree Agent), dbt models with 30 dbt tests (Open Lab), SQL analysis of 1.47M grocery transactions."
+    },
+    {
+      "need": "Python pipelines & APIs",
+      "status": "strong",
+      "proof": "Themis: combined 52,000 hourly readings from a REST API and CSV exports. York Degree Agent: ~43,500 API requests with 0 failures."
+    },
+    {
+      "need": "Data quality & testing",
+      "status": "strong",
+      "proof": "Isolated 1,040 duplicate timestamps at Themis and added 10 automated tests. Data-quality checks and CI in every flagship project."
+    },
+    {
+      "need": "Privacy & governance",
+      "status": "strong",
+      "proof": "Transcripts processed only in the browser; de-identified health data handled methods-only; unreadable rules sent to a person, never guessed."
+    },
+    {
+      "need": "Orchestration & CI/CD",
+      "status": "working",
+      "proof": "Scheduled pipelines, tests and deploys on GitHub Actions across 6 live apps. Airflow is on my learning plan."
+    },
+    {
+      "need": "Containers & services",
+      "status": "working",
+      "proof": "FastAPI service in Docker with a 500-simulated-user load test in CI (York Degree Agent platform branch)."
+    },
+    {
+      "need": "AI engineering (RAG, agents)",
+      "status": "working",
+      "proof": "Forest Group: policy-search assistant over 85 documents, correct-source answers up from 68 to 86 out of 100. York Degree Agent: an assistant limited to 4 tools."
+    },
+    {
+      "need": "Cloud (Azure, Databricks, Spark)",
+      "status": "learning",
+      "proof": "Not in my projects yet; it's next on my learning plan. My pipelines already run in containers and CI, so they're built to move."
     }
   ]
 }
