@@ -1,0 +1,630 @@
+{
+  "name": "Lavanya Kumar",
+  "role": "Data Analyst · Data Engineer",
+  "location": "Toronto, Ontario",
+  "headline": "I turn messy public and business data into decisions people can act on.",
+  "status": "Open to analyst, BI and data engineering roles from May 2027",
+  "email": "lavanya.rkumar11@gmail.com",
+  "linkedin": "https://www.linkedin.com/in/lavanya-kumar-610a07214/",
+  "github_user": "Lrk777",
+  "education": {
+    "school": "York University, Toronto",
+    "degree": "Bachelor of Data Science (Honours)",
+    "when": "Graduating April 2027"
+  },
+  "about": [
+    "I was enrolled in engineering, and it never felt right. When the Data Science program was introduced, I switched. My first real data job was almost two years at Karan Surgicals, a surgical-products manufacturer, where I put together weekly expense and materials reports and worked out what each extra unit actually cost to make. That's where I learned that a spreadsheet only matters if someone changes what they do because of it.",
+    "Since then I've worked as a data analyst intern in healthcare, a data engineer intern on industrial sensor data and an AI automation intern building a policy-search assistant. I've also spent three years on the IT help desk at York, and weekends guiding crowds through Netflix's Stranger Things: The Experience. Both taught me to explain technical things calmly to people who need an answer now."
+  ],
+  "likes": "A dataset nobody has looked at closely yet, especially Canadian public data. My projects usually start with something I noticed in everyday life: a protest outside my own campus, the price of groceries, or how hard it is to know which courses count toward a degree.",
+  "dislikes": "Big numbers with no comparison. If something went up 468%, my first question is \"compared to what?\" In one of my projects, that exact number turned out to be the survey getting bigger.",
+  "categories": {
+    "ai": "AI & data engineering",
+    "bi": "Analytics & BI",
+    "ml": "ML & statistics",
+    "story": "Public data stories"
+  },
+  "experience": [
+    {
+      "role": "Student Data Science Researcher, Remote Care Monitoring",
+      "org": "Healthcare research partner, Toronto",
+      "when": "Sep 2026 – Present",
+      "summary": "False-alarm detection for in-home patient monitoring: separating real cardiac events from noise across 6 device types.",
+      "points": [
+        "Python and SQL pipelines for de-identified signal data: timestamp alignment, resampling, filtering and windowing",
+        "Signal-quality scoring, FFT and wavelet features to tell true events from motion artifacts",
+        "Classifiers evaluated with patient-wise splits, prioritising zero missed true alarms"
+      ],
+      "skills": [
+        "Python",
+        "SQL",
+        "Signal processing",
+        "Machine learning"
+      ]
+    },
+    {
+      "role": "AI Automation Intern",
+      "org": "Forest Group, Vaughan",
+      "when": "Apr 2026 – Sep 2026",
+      "summary": "Built an internal policy-search assistant and automated request routing.",
+      "points": [
+        "Policy-search assistant over 85 documents with an LLM and retrieval; correct-source answers rose from 68 to 86 out of 100 after reworking how documents were split",
+        "Traced 11 of the 14 remaining misses to outdated policy versions and added version and date filters",
+        "Automated routing of 120 weekly requests with Power Automate: 5 hours of manual work down to 90 minutes, with exceptions sent to a person"
+      ],
+      "skills": [
+        "Python",
+        "LLMs & RAG",
+        "Automation"
+      ]
+    },
+    {
+      "role": "Data Engineer Intern",
+      "org": "Themis Intelligence, Mississauga",
+      "when": "May 2025 – Sep 2025",
+      "summary": "Built the pipeline behind a forecasting dataset of industrial equipment readings.",
+      "points": [
+        "Combined 52,000 hourly readings from CSV exports and a REST API; isolated 1,040 duplicate timestamps and standardised device IDs across 3 sources",
+        "Traced 73% of duplicates to repeated API pages; added pagination checks, idempotent loads and 10 automated tests",
+        "Cut weekly dataset prep from 150 to 25 minutes with scheduled ingestion and validation"
+      ],
+      "skills": [
+        "Python",
+        "SQL",
+        "APIs & pipelines",
+        "Data quality",
+        "Testing & CI"
+      ]
+    },
+    {
+      "role": "Data Analyst Intern",
+      "org": "Epineuron, Mississauga",
+      "when": "Apr 2024 – Aug 2024",
+      "summary": "Cleaned and reported on healthcare procedure data for a market review.",
+      "points": [
+        "Cleaned 12,000 procedure records: removed 240 duplicates and merged 18 inconsistent labels across 15 regions",
+        "Built a 6-metric PivotTable dashboard with a VBA refresh, cutting monthly reporting from 3 hours to 45 minutes",
+        "Found 3 regions held 41% of procedure volume but 19% of providers, and separated that from unverified demand"
+      ],
+      "skills": [
+        "Excel & VBA",
+        "Data quality",
+        "Dashboards"
+      ]
+    },
+    {
+      "role": "Computer Assistant (part-time)",
+      "org": "York University, Toronto",
+      "when": "Apr 2023 – Present",
+      "summary": "IT help desk for students and staff.",
+      "points": [
+        "Resolve 30+ support tickets a week and maintain 70+ computer systems"
+      ],
+      "skills": [
+        "Communication"
+      ]
+    },
+    {
+      "role": "Operations Research Intern",
+      "org": "Karan Surgicals",
+      "when": "Dec 2020 – Aug 2022",
+      "summary": "Cost and production analysis for a surgical-products manufacturer.",
+      "points": [
+        "Weekly expense and materials reports; estimated marginal cost of production and explored price elasticity to guide production quantities"
+      ],
+      "skills": [
+        "Excel & VBA",
+        "Forecasting"
+      ]
+    },
+    {
+      "role": "Brand Ambassador & Events",
+      "org": "Netflix · Snap Inc. · Desjardins",
+      "when": "Apr 2023 – Aug 2024",
+      "summary": "Guided visitors through Stranger Things: The Experience, helped run Snapchat's Holiday Collection pitch event, and ran lead-generation surveys for Desjardins.",
+      "points": [],
+      "skills": [
+        "Communication"
+      ]
+    }
+  ],
+  "skill_groups": [
+    {
+      "name": "Languages",
+      "skills": [
+        "SQL",
+        "Python"
+      ]
+    },
+    {
+      "name": "Data engineering",
+      "skills": [
+        "APIs & pipelines",
+        "Data quality",
+        "Testing & CI",
+        "dbt",
+        "Databases & warehouses"
+      ]
+    },
+    {
+      "name": "Analysis & ML",
+      "skills": [
+        "Statistics",
+        "Machine learning",
+        "Forecasting",
+        "Signal processing",
+        "LLMs & RAG"
+      ]
+    },
+    {
+      "name": "Communicating results",
+      "skills": [
+        "Dashboards",
+        "Excel & VBA",
+        "Communication",
+        "Automation"
+      ]
+    }
+  ],
+  "learning": [
+    "Tableau",
+    "Cloud data warehouses"
+  ],
+  "reflections": [
+    {
+      "title": "Lead with the answer",
+      "text": "My old write-ups started with the dataset and the tools. Now the first thing you read is the question, the finding and the recommendation."
+    },
+    {
+      "title": "Write for one reader",
+      "text": "A recruiter and a hiring manager want different things from the same project, so I rewrite for each one instead of sending the same version everywhere."
+    },
+    {
+      "title": "Be specific or cut it",
+      "text": "\"Improved efficiency\" says nothing. \"3 hours to 45 minutes\" can be checked."
+    },
+    {
+      "title": "Say what you got wrong",
+      "text": "Some of my best work is about mistakes I caught, like strawberry prices that only looked cheaper because I compared winter with summer."
+    },
+    {
+      "title": "Speaking up",
+      "text": "One of my classes this year gave marks for participation, so I had to talk in front of people every week. It was uncomfortable at first, but it built real confidence, and the presentations made it stick."
+    },
+    {
+      "title": "Learning for the job, not the grade",
+      "text": "My instructor reviewed my resume and showed me what a recruiter needs to see and what was just extra. That review shaped the resume I'm sending out now, and this site too."
+    }
+  ],
+  "exclude_repos": [
+    "Lrk777",
+    "Lrk777.github.io",
+    "computational-numerical-methods",
+    "numerical-optimization-lab",
+    "math4090-ode-info-spread"
+  ],
+  "projects": [
+    {
+      "slug": "york-degree-agent",
+      "title": "York Degree Agent",
+      "repo": "york-degree-agent",
+      "live": "https://lrk777.github.io/york-degree-agent/",
+      "cats": [
+        "ai"
+      ],
+      "featured": true,
+      "question": "Which courses can a York student take to finish their degree, and does a given course count?",
+      "stat": "96%",
+      "stat_label": "of 39,560 program rules checked automatically",
+      "summary": "An unofficial degree planner for every York program. A weekly pipeline pulls York's public course calendar, a rules engine audits a student's transcript in the browser, and anything it can't read goes to an advisor instead of being guessed.",
+      "points": [
+        "Weekly GitHub Actions pipeline over York's calendar API: 4 calendar years, 4,109 program versions and 42,017 course records with 0 failed requests",
+        "Transcript reader for PDFs, screenshots, CSV and text with in-browser OCR: found 100% of 21,052 courses on 960 synthetic transcripts, 99.3% from screenshots",
+        "Privacy by design: the transcript never leaves the browser, and the optional AI assistant can only answer through 4 tools",
+        "Service version with a PostgreSQL warehouse, a FastAPI API in Docker and a 500-user load test in CI"
+      ],
+      "skills": [
+        "Python",
+        "SQL",
+        "APIs & pipelines",
+        "Data quality",
+        "Testing & CI",
+        "LLMs & RAG",
+        "Databases & warehouses"
+      ],
+      "stack": [
+        "Python",
+        "PostgreSQL",
+        "FastAPI",
+        "Docker",
+        "Pyodide",
+        "Tesseract.js",
+        "GitHub Actions"
+      ],
+      "live_label": "Live app"
+    },
+    {
+      "slug": "real-leonida",
+      "title": "Real Leonida",
+      "repo": "real-leonida",
+      "live": "https://lrk777.github.io/real-leonida/",
+      "cats": [
+        "story",
+        "ml"
+      ],
+      "featured": true,
+      "question": "GTA 6's Leonida is based on Florida. How dangerous is the real place, and does the game's story match it?",
+      "stat": "2.5×",
+      "stat_label": "more road deaths than homicides in real Florida",
+      "summary": "A playable data game built on six public sources for all 67 Florida counties, with a Dev Mode that shows the game-analytics method behind every screen.",
+      "points": [
+        "Joined NOAA hurricane tracks, sinkhole reports, wildlife sightings, health, census and home-price data for 67 counties, with 16 data-quality checks and 14 tests",
+        "k-means \"biomes\", difficulty scores, a 10,000-run Monte Carlo survival funnel and A/B tests with confidence intervals",
+        "Found the game gives driving and violence equal story time, while real roads kill 2.5 times as many people"
+      ],
+      "skills": [
+        "Python",
+        "Statistics",
+        "Machine learning",
+        "Data quality",
+        "Dashboards",
+        "Testing & CI"
+      ],
+      "stack": [
+        "Python",
+        "pandas",
+        "k-means",
+        "Monte Carlo",
+        "GitHub Actions"
+      ],
+      "live_label": "Live data game"
+    },
+    {
+      "slug": "canada-grocery-basket-inflation",
+      "title": "Canada Grocery Basket",
+      "repo": "canada-grocery-basket-inflation",
+      "live": "https://lrk777.github.io/canada-grocery-basket-inflation/",
+      "cats": [
+        "bi",
+        "story"
+      ],
+      "featured": true,
+      "question": "Which groceries pushed Ontario's food bill up, and which simple swaps actually save money?",
+      "stat": "$501",
+      "stat_label": "a year saved by five swaps in Ontario",
+      "summary": "The same 24-item weekly basket priced in every province with Statistics Canada data, plus a dashboard that only recommends swaps that save money where you live.",
+      "points": [
+        "Ontario's basket rose from $74.58 to $86.80 a week (+16.4%) between summer 2021 and summer 2024; BC rose most (+22.5%), Quebec least (+10.8%)",
+        "Ground beef alone caused 18% of Ontario's increase",
+        "Caught a seasonality error: winter vs summer made strawberries look 37% cheaper, so every comparison uses the same season"
+      ],
+      "skills": [
+        "SQL",
+        "Python",
+        "Data quality",
+        "Dashboards",
+        "Testing & CI"
+      ],
+      "stack": [
+        "SQL",
+        "SQLite",
+        "Python",
+        "Statistics Canada",
+        "GitHub Actions"
+      ]
+    },
+    {
+      "slug": "open-lab-animals-canada",
+      "title": "Open Lab Animals Canada",
+      "repo": "open-lab-animals-canada",
+      "live": "https://lrk777.github.io/open-lab-animals-canada/",
+      "cats": [
+        "story",
+        "ai"
+      ],
+      "featured": true,
+      "question": "How many primates are used in Canadian science, and how much can the public find out?",
+      "stat": "8,889",
+      "stat_label": "primates reported in Canadian science in 2025",
+      "summary": "Canada has no government database of animals used in research, so I built one from 15 years of official reports and compared Canada with the US, Great Britain and the EU.",
+      "points": [
+        "About double the 2012 figure, and 214 per million people vs 179 in the US and 27 in Great Britain",
+        "A 12-part transparency index scored Canada 41/100, lowest of the four, and the ranking held across 10,000 reweightings",
+        "Audited 300+ published studies: none of 21 reporting items improved after new guidelines"
+      ],
+      "skills": [
+        "Python",
+        "dbt",
+        "Data quality",
+        "Statistics",
+        "Dashboards",
+        "APIs & pipelines"
+      ],
+      "stack": [
+        "Python",
+        "DuckDB",
+        "dbt",
+        "NLP",
+        "GitHub Actions"
+      ]
+    },
+    {
+      "slug": "empty-skies",
+      "title": "Empty Skies",
+      "repo": null,
+      "live": "https://lnkd.in/gtz7PhcJ",
+      "cats": [
+        "story",
+        "ml"
+      ],
+      "featured": false,
+      "question": "What has happened to the birds Canadians grew up seeing, like swallows, swifts and nighthawks?",
+      "stat": "−64%",
+      "stat_label": "six familiar birds on Canadian survey routes since 1970",
+      "summary": "Raw counts rose 468% because the survey grew. Comparing the same routes and observers showed the real decline.",
+      "points": [
+        "59 years of Breeding Bird Survey counts and 23 years of pesticide estimates",
+        "Bootstrap resampling, validated against official US Geological Survey trends (r = 0.77)",
+        "Published as a 7-page website, interactive charts and a policy brief"
+      ],
+      "skills": [
+        "Python",
+        "Statistics",
+        "Dashboards"
+      ],
+      "stack": [
+        "Python",
+        "pandas",
+        "SciPy",
+        "Plotly"
+      ],
+      "live_label": "Project post"
+    },
+    {
+      "slug": "commercial-insights-workbench-sql",
+      "title": "Commercial Insights Workbench",
+      "repo": "commercial-insights-workbench-sql",
+      "live": "https://lrk777.github.io/commercial-insights-workbench-sql/",
+      "cats": [
+        "bi"
+      ],
+      "featured": false,
+      "question": "What's safe to put in this week's sales report, and what has to be held back?",
+      "stat": "5.69M",
+      "stat_label": "invoice lines from 2,353 stores",
+      "summary": "A weekly BI reporting cycle on Iowa's open liquor sales data, where data-quality checks decide what each section of the report can say.",
+      "points": [
+        "Five vendors made up about 56% of sales",
+        "77.6% of lines had no cost recorded, so margin was held back and the report says why",
+        "A status board marks each report section REPORT, HOLD or REVIEW"
+      ],
+      "skills": [
+        "SQL",
+        "Data quality",
+        "Dashboards"
+      ],
+      "stack": [
+        "SQL",
+        "DuckDB"
+      ]
+    },
+    {
+      "slug": "gta-transit-delay-forecasting",
+      "title": "GTA Transit Delays",
+      "repo": "gta-transit-delay-forecasting",
+      "live": "https://lrk777.github.io/gta-transit-delay-forecasting/",
+      "cats": [
+        "ml"
+      ],
+      "featured": false,
+      "question": "Can a model forecast TTC bus delays better than a simple 7-day average?",
+      "stat": "−14%",
+      "stat_label": "error vs using yesterday's total",
+      "summary": "Two years of daily TTC bus delays with Toronto weather. The model beat the simplest rule, but its edge over a 7-day average was too small to trust, so I recommended the average.",
+      "points": [
+        "Adding weather made the model worse, by about 38 minutes of error a day",
+        "Block bootstrap showed the gap between the best model and the 7-day average was within noise"
+      ],
+      "skills": [
+        "Python",
+        "Forecasting",
+        "Statistics",
+        "Machine learning",
+        "Dashboards"
+      ],
+      "stack": [
+        "Python",
+        "scikit-learn",
+        "bootstrap"
+      ]
+    },
+    {
+      "slug": "retail-demand-forecast",
+      "title": "Retail Demand Forecast",
+      "repo": "retail-demand-forecast",
+      "live": null,
+      "cats": [
+        "ml"
+      ],
+      "featured": false,
+      "question": "Does a stronger forecast actually save money once stockouts are priced in?",
+      "stat": "34%",
+      "stat_label": "lower forecast error than the naive method",
+      "summary": "SKU-level demand forecasting with rolling-origin backtests and a cost metric that weighs stockouts against overstock.",
+      "points": [
+        "Gradient boosting error 55.7 vs 84.6 for the naive forecast",
+        "The edge over a moving average wasn't significant on error, but was on stockout-weighted cost, and held at every cost ratio from 1:1 to 10:1"
+      ],
+      "skills": [
+        "Python",
+        "Forecasting",
+        "Machine learning",
+        "Statistics",
+        "Testing & CI"
+      ],
+      "stack": [
+        "Python",
+        "scikit-learn",
+        "bootstrap"
+      ]
+    },
+    {
+      "slug": "sql-insights-portfolio",
+      "title": "CPG Category & Promo SQL Lab",
+      "repo": "sql-insights-portfolio",
+      "live": null,
+      "cats": [
+        "bi"
+      ],
+      "featured": false,
+      "question": "Which households and coupon types drive grocery sales?",
+      "stat": "57.1%",
+      "stat_label": "of sales from the 32.4% of households with demographics",
+      "summary": "Ten insight queries on 1.47 million grocery transactions from 2,469 households.",
+      "points": [
+        "Coupon redemption: type A 24.9%, B 11.7%, C 7.6%",
+        "Found 4,836 product lines with no matching product record"
+      ],
+      "skills": [
+        "SQL",
+        "Data quality"
+      ],
+      "stack": [
+        "SQL",
+        "DuckDB"
+      ]
+    },
+    {
+      "slug": "Lrk777-public-data-pipeline",
+      "title": "Public Data Pipeline",
+      "repo": "Lrk777-public-data-pipeline",
+      "live": null,
+      "cats": [
+        "ai"
+      ],
+      "featured": false,
+      "question": "Can a public dataset go from raw download to tested SQL tables with one command?",
+      "stat": "1",
+      "stat_label": "command to rebuild everything",
+      "summary": "Schema-validated ingest into Parquet and DuckDB, with tests that fail loudly when the data changes shape.",
+      "points": [
+        "Pandera schemas, pytest checks on schema failures, CI on every push"
+      ],
+      "skills": [
+        "Python",
+        "APIs & pipelines",
+        "Data quality",
+        "Testing & CI",
+        "Databases & warehouses"
+      ],
+      "stack": [
+        "Python",
+        "Pandera",
+        "DuckDB",
+        "Parquet",
+        "pytest"
+      ]
+    },
+    {
+      "slug": "lending-fairness-stress-test",
+      "title": "Lending Fairness Stress Test",
+      "repo": "lending-fairness-stress-test",
+      "live": null,
+      "cats": [
+        "ml"
+      ],
+      "featured": false,
+      "question": "Does a fairness fix that works in validation still work on new data?",
+      "stat": "No",
+      "stat_label": "the fix didn't hold on the test set",
+      "summary": "A credit-risk model with group fairness metrics. Group thresholds shrank the gap in validation but widened it on test data, and the model card reports that honestly.",
+      "points": [
+        "Parity gap 0.016 → 0.002 on validation, but 0.050 → 0.091 on test"
+      ],
+      "skills": [
+        "Python",
+        "Machine learning",
+        "Statistics"
+      ],
+      "stack": [
+        "Python",
+        "scikit-learn"
+      ]
+    },
+    {
+      "slug": "monte-carlo-inference-lab",
+      "title": "Monte Carlo Inference Lab",
+      "repo": "monte-carlo-inference-lab",
+      "live": null,
+      "cats": [
+        "ml"
+      ],
+      "featured": false,
+      "question": "How much can you trust the uncertainty range on an A/B test result?",
+      "stat": "94.5%",
+      "stat_label": "bootstrap coverage of a 95% interval",
+      "summary": "Simulation study of A/B uplift intervals: bootstrap vs normal approximations over 400 trials.",
+      "points": [
+        "Bootstrap 0.945 and normal 0.948 coverage"
+      ],
+      "skills": [
+        "Python",
+        "Statistics"
+      ],
+      "stack": [
+        "Python",
+        "NumPy"
+      ]
+    },
+    {
+      "slug": "tabular-ml-benchmark",
+      "title": "Tabular ML Benchmark",
+      "repo": "tabular-ml-benchmark",
+      "live": null,
+      "cats": [
+        "ml"
+      ],
+      "featured": false,
+      "question": "What does an honest classification result look like when the test set stays locked until the end?",
+      "stat": "0.93",
+      "stat_label": "ROC-AUC on the held-out test set",
+      "summary": "Reproducible baselines with seeded splits and validation-only model selection.",
+      "points": [
+        "ROC-AUC about 0.93, F1 about 0.72"
+      ],
+      "skills": [
+        "Python",
+        "Machine learning"
+      ],
+      "stack": [
+        "Python",
+        "scikit-learn"
+      ]
+    },
+    {
+      "slug": "content-catalog-analytics",
+      "title": "Content Catalog Analytics",
+      "repo": "content-catalog-analytics",
+      "live": null,
+      "cats": [
+        "ml"
+      ],
+      "featured": false,
+      "question": "What patterns sit inside a streaming catalog of about 7,800 titles?",
+      "stat": "7.8k",
+      "stat_label": "titles cleaned and analysed",
+      "summary": "Cleaning, exploration, rating-band prediction and clustering on public catalog data.",
+      "points": [],
+      "skills": [
+        "Python",
+        "Machine learning"
+      ],
+      "stack": [
+        "Python",
+        "pandas",
+        "scikit-learn"
+      ]
+    }
+  ],
+  "new_since": "2026-12-01T00:00:00Z"
+}
