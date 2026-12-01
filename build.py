@@ -42,6 +42,9 @@ def fetch_repos(user: str) -> list[dict]:
 
 def main() -> None:
     p = json.loads((ROOT / "data" / "portfolio.json").read_text(encoding="utf-8"))
+    site = ROOT / "data" / "site.json"
+    if site.exists():
+        p.update({k: v for k, v in json.loads(site.read_text(encoding="utf-8")).items() if not k.startswith("_")})
     repos = [r for r in fetch_repos(p["github_user"]) if not r.get("private") and not r.get("fork")]
     by_name = {r["name"]: r for r in repos}
     excluded = set(p.get("exclude_repos", []))

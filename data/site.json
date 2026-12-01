@@ -1,0 +1,93 @@
+{
+  "_note": "Page settings for the portfolio site (hero, stats, about cards, case study). Project, job and skill content lives in portfolio.json; build.py merges both.",
+  "typed_roles": [
+    "Data Analyst",
+    "Data Engineer",
+    "Dashboard builder",
+    "Pipeline builder"
+  ],
+  "availability": [
+    "Full-time from May 2027",
+    "Data analyst · BI · Data engineering",
+    "Toronto & the GTA"
+  ],
+  "card_label": [
+    "York University",
+    "BDS (Hons) 2023 – 2027"
+  ],
+  "stats": [
+    {
+      "value": "4",
+      "label": "internships in data, AI and operations"
+    },
+    {
+      "value": "6",
+      "label": "live dashboards and apps on the web"
+    },
+    {
+      "value": "42,017",
+      "label": "course records in my York degree pipeline"
+    },
+    {
+      "value": "5.69M",
+      "label": "invoice lines checked in one BI reporting cycle"
+    }
+  ],
+  "about_title": "From messy data to decisions",
+  "focus": [
+    {
+      "icon": "chart",
+      "title": "Analytics & BI",
+      "text": "SQL analysis, dashboards people actually use, and reports that say what's safe to act on."
+    },
+    {
+      "icon": "pipe",
+      "title": "Data engineering",
+      "text": "API ingestion, idempotent loads, data-quality checks, tests and scheduled pipelines."
+    },
+    {
+      "icon": "spark",
+      "title": "ML & statistics",
+      "text": "Forecasting, bootstrap uncertainty, A/B tests and honest model evaluation."
+    },
+    {
+      "icon": "bot",
+      "title": "AI tools",
+      "text": "Retrieval-augmented assistants and tool-using agents with guardrails."
+    }
+  ],
+  "interests": "Canadian public data, everyday questions that turn into projects, and explaining numbers to people who don't work with data.",
+  "case_study": {
+    "slug": "york-degree-agent",
+    "title": "York Degree Agent: an unofficial degree planner for every York program",
+    "badges": [
+      "39,560 program rules",
+      "42,017 course records",
+      "Live since Nov 2026"
+    ],
+    "text": "Students can't easily tell which courses count toward their degree. I built a weekly pipeline over York's public course calendar, a rules engine that audits a transcript in the browser, and a reader for PDFs, screenshots and CSVs. Anything it can't read is sent to an advisor instead of guessed.",
+    "note": "Unofficial tool: students confirm results with an advisor.",
+    "parts": [
+      {
+        "label": "The pipeline",
+        "text": "Weekly GitHub Actions run over York's calendar API: 4,109 program versions and 42,017 course records with 0 failed requests."
+      },
+      {
+        "label": "The rules engine",
+        "text": "96% of 39,560 program rules checked automatically; general-education lists encoded from official sources."
+      },
+      {
+        "label": "Reading transcripts",
+        "text": "Found 100% of 21,052 courses on 960 synthetic transcripts, 99.3% from screenshots, with OCR in the browser."
+      },
+      {
+        "label": "Privacy",
+        "text": "The transcript never leaves the browser; the optional AI assistant answers only through 4 tools."
+      },
+      {
+        "label": "Built to scale",
+        "text": "PostgreSQL warehouse, FastAPI service in Docker and a 500-user load test in CI."
+      }
+    ]
+  }
+}
