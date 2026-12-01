@@ -76,6 +76,11 @@ def main() -> None:
     SITE.mkdir(exist_ok=True)
     for f in WEB.iterdir():
         shutil.copy(f, SITE / f.name)
+    # Cache-bust: browsers must never pair a new page with an old cached script or stylesheet.
+    ver = p["built"].replace("-", "").replace(":", "")
+    page = SITE / "index.html"
+    page.write_text(page.read_text(encoding="utf-8").replace('href="styles.css"', f'href="styles.css?v={ver}"')
+                    .replace('src="app.js"', f'src="app.js?v={ver}"'), encoding="utf-8")
     (SITE / "data.json").write_text(json.dumps(p, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print(f"built site: {len(p['projects'])} curated projects, {len(p['new_repos'])} new from GitHub, "
           f"{sum(1 for x in p['projects'] if x['shot'])} screenshots")
