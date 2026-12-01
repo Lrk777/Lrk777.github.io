@@ -25,7 +25,10 @@ const ICON = {
   in: '<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/>',
   gh: '<path d="M9 19c-4 1.5-4-2-6-2.5M15 21v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.3 4.3 0 0 0-.1-3.2s-1-.3-3.4 1.3a11.7 11.7 0 0 0-6.2 0C6.6 2.8 5.6 3.1 5.6 3.1a4.3 4.3 0 0 0-.1 3.2A4.6 4.6 0 0 0 4.2 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/>',
   plus: '<path d="M12 5v14M5 12h14"/>',
-  arrow: '<path d="M7 17L17 7M8 7h9v9"/>'
+  arrow: '<path d="M7 17L17 7M8 7h9v9"/>',
+  db: '<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>',
+  check: '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',
+  layers: '<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/>'
 };
 const fmtDate = iso => iso ? new Date(iso).toLocaleDateString("en-CA", {year: "numeric", month: "short", day: "numeric"}) : "";
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -186,6 +189,28 @@ function terminal() {
   $("#term-form").addEventListener("submit", e => { e.preventDefault(); run($("#term-q").value); $("#term-q").value = ""; });
   $("#term-chips").replaceChildren(...["about", "skills", "projects", "experience", "sql", "contact", "theme", "clear"].map(c => h("button", {type: "button", onclick: () => run(c)}, c)));
   run("about");
+}
+
+/* ---------- pipeline ---------- */
+let stage = 0;
+function renderPipeline() {
+  const P = D.pipeline || []; if (!P.length) { $("#pipeline").remove(); return; }
+  $("#pipe").replaceChildren(h("span", {class: "wire", "aria-hidden": "true"}), ...P.map((s, i) => h("button", {class: "stage", type: "button", "aria-pressed": String(i === stage), onclick: () => { stage = i; renderPipeline(); }},
+    h("span", {class: "k"}, String(i + 1).padStart(2, "0")), h("div", {class: "node"}, svg(ICON[s.icon] || ICON.tool)), h("b", {}, s.step), h("span", {}, s.line))));
+  const s = P[stage];
+  $("#pipe-detail").replaceChildren(
+    h("div", {}, h("span", {class: "num"}, `Step ${stage + 1} of ${P.length}`), h("h3", {}, s.step), h("p", {style: "margin:0 0 14px;color:var(--ink2)"}, s.line), h("div", {class: "tags"}, ...s.tools.map(t => h("span", {class: "tag"}, t)))),
+    h("ul", {}, ...s.proof.map(x => h("li", {}, x))));
+}
+let autoStage = null;
+function pipelineAuto() {
+  const el = $("#pipe"); if (!el || reduce) return;
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    clearInterval(autoStage);
+    if (e.isIntersecting) autoStage = setInterval(() => { stage = (stage + 1) % D.pipeline.length; renderPipeline(); }, 3200);
+  }), {threshold: .4});
+  io.observe(el);
+  el.addEventListener("pointerdown", () => { clearInterval(autoStage); io.disconnect(); }, {once: true});
 }
 
 /* ---------- projects ---------- */
@@ -350,9 +375,9 @@ const load = u => fetch(u, {cache: "no-cache"}).then(r => { if (!r.ok) throw r.s
 load("data.json").catch(() => Promise.all([load("data/portfolio.json"), load("data/site.json")]).then(([a, b]) => Object.assign(a, b))).then(d => {
   d.projects.forEach(p => { if (p.code === undefined) p.code = p.repo ? `https://github.com/${d.github_user}/${p.repo}` : null; });
   D = d;
-  renderHero(); renderAbout(); renderProjects(); renderJobs(); renderCase(); renderSkills(); renderRest();
+  renderHero(); renderAbout(); renderPipeline(); pipelineAuto(); renderProjects(); renderJobs(); renderCase(); renderSkills(); renderRest();
   navDots(); reveals(); interactions();
-  const words = [...new Set(["SQL", "Python", ...D.projects.flatMap(p => p.stack)])].filter(w => w.length < 18).slice(0, 24);
+  const words = [...new Set(["SQL", "Python", "ETL", "dbt", ...D.projects.flatMap(p => p.stack)])].filter(w => w && w.length < 18).slice(0, 26);
   network(words);
   addEventListener("scroll", onScroll, {passive: true}); onScroll();
   const m = location.hash.match(/^#p\/(.+)$/); if (m) openProject(m[1]);
