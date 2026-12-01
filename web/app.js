@@ -44,7 +44,7 @@ function renderHero() {
   $("#stats").replaceChildren(...stats.map(([n, l]) => h("div", {class: "stat"}, h("b", {}, String(n)), h("span", {}, l))));
   const act = D.activity && D.activity.length ? D.activity : D.projects.filter(p => p.repo).slice(0, 5).map(p => ({name: p.repo, url: p.code, updated: p.updated}));
   $("#activity").replaceChildren(...act.map(a => h("li", {}, h("a", {href: a.url}, a.name), a.updated ? h("time", {datetime: a.updated}, ago(a.updated)) : null)));
-  $("#refresh").textContent = "Refreshed from GitHub every week · last update " + fmtDate(D.built);
+  $("#refresh").textContent = "Refreshed from GitHub every week" + (D.built ? " · last update " + fmtDate(D.built) : "");
 }
 
 function matches(p) {
@@ -159,7 +159,9 @@ $("#theme").addEventListener("click", () => {
 
 $("#q").addEventListener("input", e => { query = e.target.value.toLowerCase().trim(); renderWork(); });
 
-fetch("data.json", {cache: "no-cache"}).then(r => r.json()).then(d => {
+const load = u => fetch(u, {cache: "no-cache"}).then(r => { if (!r.ok) throw r.status; return r.json(); });
+load("data.json").catch(() => load("data/portfolio.json")).then(d => {
+  d.projects.forEach(p => { if (p.code === undefined) p.code = p.repo ? `https://github.com/${d.github_user}/${p.repo}` : null; });
   D = d; renderHero(); renderWork(); renderSkills(); renderRest();
   const m = location.hash.match(/^#p\/(.+)$/); if (m) openProject(m[1]);
 });
