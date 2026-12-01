@@ -1,9 +1,9 @@
 {
   "name": "Lavanya Kumar",
-  "role": "Data Analyst · Data Engineer",
+  "role": "Data Engineer · AI Engineer",
   "location": "Toronto, Ontario",
-  "headline": "I turn messy public and business data into decisions people can act on.",
-  "status": "Open to analyst, BI and data engineering roles from May 2027",
+  "headline": "I build tested data pipelines and AI tools that turn messy data into decisions people can act on.",
+  "status": "Open to data engineering and AI engineering roles from May 2027",
   "email": "lavanya.rkumar11@gmail.com",
   "linkedin": "https://www.linkedin.com/in/lavanya-kumar-610a07214/",
   "github_user": "Lrk777",
@@ -102,7 +102,8 @@
       ],
       "skills": [
         "Communication"
-      ]
+      ],
+      "minor": true
     },
     {
       "role": "Operations Research Intern",
@@ -125,7 +126,8 @@
       "points": [],
       "skills": [
         "Communication"
-      ]
+      ],
+      "minor": true
     }
   ],
   "skill_groups": [
@@ -143,32 +145,34 @@
         "Data quality",
         "Testing & CI",
         "dbt",
-        "Databases & warehouses"
+        "Databases & warehouses",
+        "Docker & APIs"
       ]
     },
     {
-      "name": "Analysis & ML",
+      "name": "AI & machine learning",
       "skills": [
-        "Statistics",
+        "LLMs & RAG",
+        "Automation",
         "Machine learning",
         "Forecasting",
-        "Signal processing",
-        "LLMs & RAG"
+        "Signal processing"
       ]
     },
     {
-      "name": "Communicating results",
+      "name": "Analytics & communication",
       "skills": [
+        "Statistics",
         "Dashboards",
         "Excel & VBA",
-        "Communication",
-        "Automation"
+        "Communication"
       ]
     }
   ],
   "learning": [
-    "Tableau",
-    "Cloud data warehouses"
+    "Azure data services & Databricks",
+    "PySpark",
+    "Airflow"
   ],
   "reflections": [
     {
@@ -230,7 +234,8 @@
         "Data quality",
         "Testing & CI",
         "LLMs & RAG",
-        "Databases & warehouses"
+        "Databases & warehouses",
+        "Docker & APIs"
       ],
       "stack": [
         "Python",
@@ -241,7 +246,58 @@
         "Tesseract.js",
         "GitHub Actions"
       ],
-      "live_label": "Live app"
+      "live_label": "Live app",
+      "arch": [
+        {
+          "stage": "Source",
+          "what": "York's public course-calendar API",
+          "tools": [
+            "REST",
+            "JSON"
+          ]
+        },
+        {
+          "stage": "Ingest",
+          "what": "Weekly crawl at 1 request/s with retries and a cache",
+          "tools": [
+            "Python",
+            "GitHub Actions"
+          ]
+        },
+        {
+          "stage": "Store",
+          "what": "Warehouse with versioned migrations and DQ results",
+          "tools": [
+            "PostgreSQL 16",
+            "SQLite"
+          ]
+        },
+        {
+          "stage": "Transform",
+          "what": "Rule-tree parser and deterministic audit engine",
+          "tools": [
+            "Python",
+            "pytest"
+          ]
+        },
+        {
+          "stage": "Serve",
+          "what": "In-browser app and a REST API in Docker",
+          "tools": [
+            "Pyodide",
+            "FastAPI",
+            "Docker"
+          ]
+        }
+      ],
+      "impact": "Students can't easily tell which courses count toward their degree, and checking takes advisor time. The tool answers the routine questions and hands the hard cases to an advisor with a summary.",
+      "governance": "The transcript is read in the browser and never sent anywhere. Rules the engine can't read are marked \"ask an advisor\" instead of guessed. The optional AI assistant can only answer through 4 tools. No York sign-in or credentials, by design.",
+      "talk": [
+        "Why the audit is a deterministic rules engine and the LLM only gets tool access",
+        "How a 1 request/s crawl with caching made ~43,500 requests with 0 failures",
+        "How I measured the transcript reader with synthetic answer keys (100% on text, 99.3% on screenshots)",
+        "The 500-user load test in CI, and why I don't quote its latency publicly yet"
+      ]
     },
     {
       "slug": "real-leonida",
@@ -277,7 +333,57 @@
         "Monte Carlo",
         "GitHub Actions"
       ],
-      "live_label": "Live data game"
+      "live_label": "Live data game",
+      "arch": [
+        {
+          "stage": "Source",
+          "what": "6 public sources: NOAA, Census, sinkholes, GBIF, health, home prices",
+          "tools": [
+            "CSV",
+            "ArcGIS",
+            "APIs"
+          ]
+        },
+        {
+          "stage": "Ingest",
+          "what": "Downloads run in CI, so the data is reproducible",
+          "tools": [
+            "GitHub Actions",
+            "Python"
+          ]
+        },
+        {
+          "stage": "Validate",
+          "what": "16 data-quality checks and 14 tests on 67 counties",
+          "tools": [
+            "pandas",
+            "pytest"
+          ]
+        },
+        {
+          "stage": "Model",
+          "what": "k-means segments, Monte Carlo, rate-ratio A/B tests",
+          "tools": [
+            "scikit-learn",
+            "NumPy"
+          ]
+        },
+        {
+          "stage": "Serve",
+          "what": "Interactive data game with a Dev Mode",
+          "tools": [
+            "JavaScript",
+            "GitHub Pages"
+          ]
+        }
+      ],
+      "impact": "It shows game-analytics methods (player segments, funnels, A/B tests) on real public risk data, and makes a public-safety point people remember: roads kill 2.5 times as many Floridians as homicide.",
+      "governance": "Counties with suppressed health data are treated as average, not \"safest\" (an early version got this wrong, and I fixed it). No game studio art, logos or characters are used.",
+      "talk": [
+        "Choosing k for the k-means segments with silhouette scores",
+        "Why a 2.5× ratio needs confidence intervals before it goes on a slide",
+        "The suppressed-data bug that ranked tiny counties as safest"
+      ]
     },
     {
       "slug": "canada-grocery-basket-inflation",
@@ -311,6 +417,52 @@
         "Python",
         "Statistics Canada",
         "GitHub Actions"
+      ],
+      "arch": [
+        {
+          "stage": "Source",
+          "what": "Statistics Canada table 18-10-0245-01",
+          "tools": [
+            "CSV"
+          ]
+        },
+        {
+          "stage": "Ingest",
+          "what": "Commit-pinned mirror with a SHA-256 checksum",
+          "tools": [
+            "Python",
+            "GitHub Actions"
+          ]
+        },
+        {
+          "stage": "Model",
+          "what": "24-item weekly basket by province in SQL",
+          "tools": [
+            "SQL",
+            "SQLite"
+          ]
+        },
+        {
+          "stage": "Validate",
+          "what": "5 tests; CI reproduces every number in the README",
+          "tools": [
+            "pytest"
+          ]
+        },
+        {
+          "stage": "Serve",
+          "what": "Province dashboard with swap savings",
+          "tools": [
+            "GitHub Pages"
+          ]
+        }
+      ],
+      "impact": "It turns a national price table into a household decision: which five swaps actually save money where you live ($501 a year in Ontario).",
+      "governance": "Every comparison uses the same season after I caught a winter-vs-summer error that made strawberries look 37% cheaper. The source file is pinned and checksummed, so the numbers can be rebuilt exactly.",
+      "talk": [
+        "The seasonality error and how I caught it",
+        "How CI checks that the README numbers still match the data",
+        "Why some swaps cost more in some provinces"
       ]
     },
     {
@@ -346,39 +498,86 @@
         "dbt",
         "NLP",
         "GitHub Actions"
+      ],
+      "arch": [
+        {
+          "stage": "Source",
+          "what": "15 years of official reports and 300+ studies",
+          "tools": [
+            "Official reports",
+            "PubMed Central API"
+          ]
+        },
+        {
+          "stage": "Ingest",
+          "what": "Weekly refresh that opens a review only when sources change",
+          "tools": [
+            "Python",
+            "GitHub Actions"
+          ]
+        },
+        {
+          "stage": "Model",
+          "what": "dbt models with 30 dbt tests",
+          "tools": [
+            "dbt",
+            "DuckDB"
+          ]
+        },
+        {
+          "stage": "Analyse",
+          "what": "12-part transparency index and a text audit",
+          "tools": [
+            "Python",
+            "NLP"
+          ]
+        },
+        {
+          "stage": "Serve",
+          "what": "Public dashboard",
+          "tools": [
+            "GitHub Pages"
+          ]
+        }
+      ],
+      "impact": "Canada has no government database of animals used in research. This builds one and compares Canada with the US, Great Britain and the EU, so policy discussions can start from numbers.",
+      "governance": "Failed fetches are recorded as failures instead of zeros, the refresh only proposes changes when the source manifest changes, and the ranking was tested against 10,000 reweightings.",
+      "talk": [
+        "The silent-zero bug in the refresh job and the regression test that guards it",
+        "Why the index ranking needed a 10,000-run sensitivity check",
+        "Modelling messy government reports with dbt"
       ]
     },
     {
-      "slug": "empty-skies",
-      "title": "Empty Skies",
-      "repo": null,
-      "live": "https://lnkd.in/gtz7PhcJ",
+      "slug": "Lrk777-public-data-pipeline",
+      "title": "Public Data Pipeline",
+      "repo": "Lrk777-public-data-pipeline",
+      "live": null,
       "cats": [
-        "story",
-        "ml"
+        "ai"
       ],
       "featured": false,
-      "question": "What has happened to the birds Canadians grew up seeing, like swallows, swifts and nighthawks?",
-      "stat": "−64%",
-      "stat_label": "six familiar birds on Canadian survey routes since 1970",
-      "summary": "Raw counts rose 468% because the survey grew. Comparing the same routes and observers showed the real decline.",
+      "question": "Can a public dataset go from raw download to tested SQL tables with one command?",
+      "stat": "1",
+      "stat_label": "command to rebuild everything",
+      "summary": "Schema-validated ingest into Parquet and DuckDB, with tests that fail loudly when the data changes shape.",
       "points": [
-        "59 years of Breeding Bird Survey counts and 23 years of pesticide estimates",
-        "Bootstrap resampling, validated against official US Geological Survey trends (r = 0.77)",
-        "Published as a 7-page website, interactive charts and a policy brief"
+        "Pandera schemas, pytest checks on schema failures, CI on every push"
       ],
       "skills": [
         "Python",
-        "Statistics",
-        "Dashboards"
+        "APIs & pipelines",
+        "Data quality",
+        "Testing & CI",
+        "Databases & warehouses"
       ],
       "stack": [
         "Python",
-        "pandas",
-        "SciPy",
-        "Plotly"
-      ],
-      "live_label": "Project post"
+        "Pandera",
+        "DuckDB",
+        "Parquet",
+        "pytest"
+      ]
     },
     {
       "slug": "commercial-insights-workbench-sql",
@@ -495,37 +694,6 @@
       ]
     },
     {
-      "slug": "Lrk777-public-data-pipeline",
-      "title": "Public Data Pipeline",
-      "repo": "Lrk777-public-data-pipeline",
-      "live": null,
-      "cats": [
-        "ai"
-      ],
-      "featured": false,
-      "question": "Can a public dataset go from raw download to tested SQL tables with one command?",
-      "stat": "1",
-      "stat_label": "command to rebuild everything",
-      "summary": "Schema-validated ingest into Parquet and DuckDB, with tests that fail loudly when the data changes shape.",
-      "points": [
-        "Pandera schemas, pytest checks on schema failures, CI on every push"
-      ],
-      "skills": [
-        "Python",
-        "APIs & pipelines",
-        "Data quality",
-        "Testing & CI",
-        "Databases & warehouses"
-      ],
-      "stack": [
-        "Python",
-        "Pandera",
-        "DuckDB",
-        "Parquet",
-        "pytest"
-      ]
-    },
-    {
       "slug": "lending-fairness-stress-test",
       "title": "Lending Fairness Stress Test",
       "repo": "lending-fairness-stress-test",
@@ -552,6 +720,38 @@
       ]
     },
     {
+      "slug": "empty-skies",
+      "title": "Empty Skies",
+      "repo": null,
+      "live": "https://lnkd.in/gtz7PhcJ",
+      "cats": [
+        "story",
+        "ml"
+      ],
+      "featured": false,
+      "question": "What has happened to the birds Canadians grew up seeing, like swallows, swifts and nighthawks?",
+      "stat": "−64%",
+      "stat_label": "six familiar birds on Canadian survey routes since 1970",
+      "summary": "Raw counts rose 468% because the survey grew. Comparing the same routes and observers showed the real decline.",
+      "points": [
+        "59 years of Breeding Bird Survey counts and 23 years of pesticide estimates",
+        "Bootstrap resampling, validated against official US Geological Survey trends (r = 0.77)",
+        "Published as a 7-page website, interactive charts and a policy brief"
+      ],
+      "skills": [
+        "Python",
+        "Statistics",
+        "Dashboards"
+      ],
+      "stack": [
+        "Python",
+        "pandas",
+        "SciPy",
+        "Plotly"
+      ],
+      "live_label": "Project post"
+    },
+    {
       "slug": "monte-carlo-inference-lab",
       "title": "Monte Carlo Inference Lab",
       "repo": "monte-carlo-inference-lab",
@@ -574,7 +774,8 @@
       "stack": [
         "Python",
         "NumPy"
-      ]
+      ],
+      "tier": "archive"
     },
     {
       "slug": "tabular-ml-benchmark",
@@ -599,7 +800,8 @@
       "stack": [
         "Python",
         "scikit-learn"
-      ]
+      ],
+      "tier": "archive"
     },
     {
       "slug": "content-catalog-analytics",
@@ -623,7 +825,8 @@
         "Python",
         "pandas",
         "scikit-learn"
-      ]
+      ],
+      "tier": "archive"
     }
   ],
   "new_since": "2026-12-01T00:00:00Z"
