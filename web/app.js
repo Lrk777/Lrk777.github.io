@@ -28,7 +28,8 @@ const ICON = {
   arrow: '<path d="M7 17L17 7M8 7h9v9"/>',
   db: '<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>',
   check: '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',
-  layers: '<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/>'
+  layers: '<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/>',
+  doc: '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/>'
 };
 const fmtDate = iso => iso ? new Date(iso).toLocaleDateString("en-CA", {year: "numeric", month: "short", day: "numeric"}) : "";
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -227,7 +228,7 @@ function pinCard(p, i) {
 }
 let cat = "all";
 function renderProjects() {
-  const pins = D.projects.filter(p => p.featured), rest = D.projects.filter(p => !p.featured);
+  const pins = D.projects.filter(p => p.featured), rest = D.projects.filter(p => !p.featured && p.tier !== "archive");
   $("#proj-sub").textContent = `${pins.length} pinned projects and ${rest.length} more, all on real data. Open any project to see the question, how I answered it and what I found.`;
   $("#pinned").replaceChildren(...pins.map(pinCard));
   const counts = {all: rest.length}; rest.forEach(p => p.cats.forEach(c => counts[c] = (counts[c] || 0) + 1));
@@ -240,14 +241,25 @@ function renderProjects() {
     h("span", {class: "tag live"}, "New · " + fmtDate(r.created)), h("h4", {style: "font:700 17px var(--head);margin:10px 0 4px"}, r.name.replace(/-/g, " ")),
     h("p", {style: "margin:0;color:var(--muted);font-size:14px"}, r.description || "Recently published on GitHub."))));
 }
+let showArchive = false;
 function renderList() {
-  const rest = D.projects.filter(p => !p.featured && (cat === "all" || p.cats.includes(cat)));
+  const all = D.projects.filter(p => !p.featured && (cat === "all" || p.cats.includes(cat)));
+  const archived = all.filter(p => p.tier === "archive"), rest = showArchive ? all : all.filter(p => p.tier !== "archive");
+  const t = $("#arch-toggle");
+  t.hidden = !archived.length;
+  t.textContent = showArchive ? "Hide smaller coursework projects" : `Show ${archived.length} smaller coursework project${archived.length === 1 ? "" : "s"}`;
+  t.onclick = () => { showArchive = !showArchive; renderList(); };
   $("#plist").replaceChildren(...rest.map(p => h("li", {class: "prow", tabindex: "0", role: "button", "aria-label": `Open ${p.title}`,
     onclick: () => openProject(p.slug), onkeydown: e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openProject(p.slug); } }},
     h("span", {class: "n"}, String(D.projects.indexOf(p) + 1).padStart(2, "0")),
     h("div", {}, h("h4", {}, p.title), h("p", {class: "q"}, p.question)),
     h("div", {class: "st"}, h("b", {}, p.stat), h("span", {}, p.stat_label)),
     h("span", {class: "go"}, svg(ICON.arrow)))));
+}
+
+function archFlow(steps) {
+  return h("ol", {class: "arch"}, ...steps.map((s, i) => h("li", {style: `animation-delay:${i * .08}s`},
+    h("span", {class: "k"}, s.stage), h("b", {}, s.what), h("span", {class: "t"}, s.tools.join(" · ")))));
 }
 
 /* ---------- project modal ---------- */
@@ -259,9 +271,14 @@ function openProject(slug) {
     h("div", {class: "m-b"},
       h("span", {class: "num"}, catLabel(p)), h("h2", {id: "m-title"}, p.title),
       h("div", {class: "big"}, h("b", {}, p.stat), h("span", {}, p.stat_label)),
+      p.arch ? [h("h4", {}, "Architecture"), archFlow(p.arch)] : null,
+      p.impact || p.governance ? h("div", {class: "m-cards"},
+        p.impact ? h("div", {}, h("b", {}, "Why it matters"), h("p", {}, p.impact)) : null,
+        p.governance ? h("div", {}, h("b", {}, "Governance & data quality"), h("p", {}, p.governance)) : null) : null,
       h("div", {class: "m-grid"},
         h("div", {}, h("h4", {}, "The question"), h("p", {}, p.question), h("h4", {}, "What I did"), h("p", {}, p.summary),
-          p.points.length ? [h("h4", {}, "What I found"), h("ul", {}, ...p.points.map(x => h("li", {}, x)))] : null),
+          p.points.length ? [h("h4", {}, "What I found"), h("ul", {}, ...p.points.map(x => h("li", {}, x)))] : null,
+          p.talk ? [h("h4", {}, "Ask me about"), h("ul", {class: "talk"}, ...p.talk.map(x => h("li", {}, x)))] : null),
         h("div", {}, h("h4", {}, "Stack"), h("div", {class: "tags"}, ...p.stack.map(s => h("span", {class: "tag"}, s))),
           h("h4", {}, "Skills shown"), h("div", {class: "tags"}, ...p.skills.map(s => h("span", {class: "tag"}, s))),
           h("h4", {}, "Links"), h("div", {class: "btns"},
@@ -279,7 +296,9 @@ addEventListener("hashchange", () => { const m = location.hash.match(/^#p\/(.+)$
 
 /* ---------- experience timeline ---------- */
 function renderJobs() {
-  $("#jobs").replaceChildren(...D.experience.map(e => h("article", {class: "job reveal"},
+  const minor = D.experience.filter(e => e.minor);
+  $("#also").replaceChildren(...(minor.length ? [h("b", {}, "Also: "), ...minor.flatMap((e, i) => [i ? " · " : "", h("span", {}, `${e.role}, ${e.org} (${e.when})`)])] : []));
+  $("#jobs").replaceChildren(...D.experience.filter(e => !e.minor).map(e => h("article", {class: "job reveal"},
     h("div", {}, h("div", {class: "when"}, e.when), h("div", {class: "org"}, e.org)),
     h("div", {}, h("h3", {}, e.role), h("p", {}, e.summary), e.points.length ? h("ul", {}, ...e.points.map(x => h("li", {}, x))) : null,
       h("div", {class: "tags"}, ...e.skills.map(s => h("span", {class: "tag"}, s)))))));
@@ -313,6 +332,15 @@ function renderCase() {
   }));
 }
 
+/* ---------- role fit ---------- */
+const FIT = {strong: "Strong proof", working: "Working proof", learning: "Learning next"};
+function renderFit() {
+  const F = D.role_fit || []; if (!F.length) { $("#fit")?.remove(); return; }
+  $("#fit-grid").replaceChildren(...F.map(f => h("div", {class: "fitrow spot reveal " + f.status},
+    h("div", {}, h("b", {}, f.need), h("span", {class: "pill " + f.status}, FIT[f.status])),
+    h("p", {}, f.proof))));
+}
+
 /* ---------- skills ---------- */
 let skill = null;
 const GROUP_ICON = ["code", "pipe", "spark", "chart"];
@@ -331,14 +359,14 @@ function renderSkills() {
     }
     return box;
   }));
-  $("#learning").textContent = "Learning now: " + D.learning.join(", ") + ".";
+  $("#learning").textContent = "On my learning plan next: " + D.learning.join(", ") + ".";
 }
 
 /* ---------- education, reflections, contact ---------- */
 function renderRest() {
   $("#edu-main").replaceChildren(h("span", {class: "when"}, D.education.when), h("h3", {}, D.education.degree), h("span", {class: "org"}, D.education.school),
     h("p", {}, "I started in engineering, switched when York introduced the Data Science program, and haven't looked back. My coursework, research and projects all point the same way: real data, a clear question, and a recommendation someone can act on."));
-  $("#edu-side").replaceChildren(h("h4", {}, "Interests"), h("p", {}, D.interests), h("h4", {}, "Currently learning"), h("p", {}, D.learning.join(", ")));
+  $("#edu-side").replaceChildren(h("h4", {}, "Interests"), h("p", {}, D.interests), h("h4", {}, "On my learning plan next"), h("p", {}, D.learning.join(", ")));
   $("#reflect").replaceChildren(...D.reflections.map(r => h("div", {class: "rcard spot reveal"}, h("b", {}, r.title), h("p", {}, r.text))));
   $("#contact-text").textContent = `${D.status}. Based in ${D.location}. Happy to walk you through any project.`;
   const copy = (v, label) => h("button", {class: "act", type: "button", onclick: e => { e.preventDefault(); navigator.clipboard?.writeText(v).then(() => toast(label + " copied")); }}, "Copy");
@@ -346,7 +374,8 @@ function renderRest() {
   $("#ccards").replaceChildren(
     h("a", {class: "cc", href: "mailto:" + D.email}, h("span", {class: "ic"}, svg(ICON.mail)), h("div", {}, h("small", {}, "Email"), h("b", {}, D.email)), copy(D.email, "Email")),
     h("a", {class: "cc", href: D.linkedin, target: "_blank", rel: "noopener"}, h("span", {class: "ic"}, svg(ICON.in)), h("div", {}, h("small", {}, "LinkedIn"), h("b", {}, D.name)), h("span", {class: "act"}, "↗")),
-    h("a", {class: "cc", href: "https://github.com/" + D.github_user, target: "_blank", rel: "noopener"}, h("span", {class: "ic"}, svg(ICON.gh)), h("div", {}, h("small", {}, "GitHub"), h("b", {}, D.github_user)), h("span", {class: "act"}, "↗")));
+    h("a", {class: "cc", href: "https://github.com/" + D.github_user, target: "_blank", rel: "noopener"}, h("span", {class: "ic"}, svg(ICON.gh)), h("div", {}, h("small", {}, "GitHub"), h("b", {}, D.github_user)), h("span", {class: "act"}, "↗")),
+    h("a", {class: "cc", href: `mailto:${D.email}?subject=${encodeURIComponent("Resume request: " + D.name)}`}, h("span", {class: "ic"}, svg(ICON.doc)), h("div", {}, h("small", {}, "Resume"), h("b", {}, "Request my resume")), h("span", {class: "act"}, "✉")));
   $("#foot").textContent = `© ${new Date().getFullYear()} ${D.name} · Rebuilt from GitHub every week${D.built ? " · last update " + fmtDate(D.built) : ""}`;
 }
 
@@ -375,7 +404,7 @@ const load = u => fetch(u, {cache: "no-cache"}).then(r => { if (!r.ok) throw r.s
 load("data.json").catch(() => Promise.all([load("data/portfolio.json"), load("data/site.json")]).then(([a, b]) => Object.assign(a, b))).then(d => {
   d.projects.forEach(p => { if (p.code === undefined) p.code = p.repo ? `https://github.com/${d.github_user}/${p.repo}` : null; });
   D = d;
-  renderHero(); renderAbout(); renderPipeline(); pipelineAuto(); renderProjects(); renderJobs(); renderCase(); renderSkills(); renderRest();
+  renderHero(); renderAbout(); renderPipeline(); pipelineAuto(); renderFit(); renderProjects(); renderJobs(); renderCase(); renderSkills(); renderRest();
   navDots(); reveals(); interactions();
   const words = [...new Set(["SQL", "Python", "ETL", "dbt", ...D.projects.flatMap(p => p.stack)])].filter(w => w && w.length < 18).slice(0, 26);
   network(words);
