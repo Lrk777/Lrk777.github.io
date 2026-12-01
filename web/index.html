@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lavanya Kumar · Data Analyst & Data Engineer</title>
+<meta name="description" content="Lavanya Kumar, data analyst and data engineer in Toronto. Projects on Canadian public data with live dashboards, updated weekly from GitHub.">
+<meta property="og:title" content="Lavanya Kumar · Data Analyst & Data Engineer">
+<meta property="og:description" content="Projects on Canadian public data with live dashboards. Open to roles from May 2027.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="styles.css">
+<script>try{const t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top" aria-label="Lavanya Kumar, back to top"><span class="mark" aria-hidden="true">LK</span><span>Lavanya Kumar</span></a>
+    <nav aria-label="Sections" class="links">
+      <a href="#work">Work</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#about">About</a><a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-btn kbd" id="open-palette" type="button" aria-label="Search projects and skills"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="hint">⌘K</span></button>
+      <button class="icon-btn" id="theme" type="button" aria-label="Switch light or dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero wrap" id="top">
+  <div class="hero-copy">
+    <p class="status"><span class="dot" aria-hidden="true"></span><span id="status"></span></p>
+    <h1><span id="name"></span><span class="role" id="role"></span></h1>
+    <p class="lede" id="headline"></p>
+    <div class="cta">
+      <a class="btn primary" href="#work">See my work</a>
+      <a class="btn" id="cta-linkedin" href="#">LinkedIn</a>
+      <a class="btn" id="cta-github" href="#">GitHub</a>
+    </div>
+  </div>
+  <aside class="glance" aria-label="At a glance">
+    <div class="glance-grid" id="stats"></div>
+    <div class="pulse">
+      <p class="eyebrow">Latest on GitHub</p>
+      <ul id="activity"></ul>
+    </div>
+    <p class="refresh" id="refresh"></p>
+  </aside>
+</section>
+
+<section class="wrap block" id="work">
+  <div class="head"><p class="eyebrow">Selected work</p><h2>Real data, one clear question, a recommendation at the end.</h2></div>
+  <div class="featured" id="featured"></div>
+
+  <div class="toolbar" id="projects">
+    <div class="chips" role="group" aria-label="Filter projects by area" id="filters"></div>
+    <label class="search"><span class="sr">Search projects</span><input id="q" type="search" placeholder="Search projects, tools or skills"></label>
+  </div>
+  <p class="active-skill" id="active-skill" hidden></p>
+  <div class="grid" id="grid"></div>
+  <p class="empty" id="empty" hidden>No projects match that search.</p>
+
+  <div class="new" id="new-wrap" hidden>
+    <p class="eyebrow">New on GitHub · added automatically</p>
+    <div class="grid small" id="new"></div>
+  </div>
+</section>
+
+<section class="wrap block" id="skills">
+  <div class="head"><p class="eyebrow">Skills</p><h2>Every skill links to the work that proves it.</h2><p class="sub">Pick a skill to see the projects and jobs where I used it.</p></div>
+  <div class="skills" id="skill-groups"></div>
+  <p class="learning" id="learning"></p>
+</section>
+
+<section class="wrap block" id="experience">
+  <div class="head"><p class="eyebrow">Experience</p><h2>Where I've done the work.</h2></div>
+  <ol class="timeline" id="timeline"></ol>
+  <div class="edu" id="edu"></div>
+</section>
+
+<section class="wrap block" id="about">
+  <div class="head"><p class="eyebrow">About me</p><h2>I started in engineering. I switched to data, and it was the right call.</h2></div>
+  <div class="about">
+    <div class="story" id="story"></div>
+    <div class="likes">
+      <div class="note"><p class="eyebrow">What I like</p><p id="likes"></p></div>
+      <div class="note warn"><p class="eyebrow">What I don't like</p><p id="dislikes"></p></div>
+    </div>
+  </div>
+  <div class="head small"><p class="eyebrow">Reflections</p><h3>What I've learned about communicating data</h3></div>
+  <div class="reflect" id="reflect"></div>
+</section>
+
+<section class="wrap block" id="contact">
+  <div class="contact">
+    <p class="eyebrow">Contact</p>
+    <h2>Let's talk about your data.</h2>
+    <p class="sub" id="contact-status"></p>
+    <div class="cta center">
+      <a class="btn primary" id="mail" href="#">Email me</a>
+      <a class="btn" id="li2" href="#">LinkedIn</a>
+      <a class="btn" id="gh2" href="#">GitHub</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="wrap foot"><p id="foot"></p></footer>
+
+<dialog class="modal" id="modal" aria-labelledby="m-title">
+  <div class="modal-in">
+    <button class="icon-btn close" type="button" id="m-close" aria-label="Close project details"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <div id="m-body"></div>
+  </div>
+</dialog>
+
+<dialog class="palette" id="palette" aria-label="Search">
+  <label class="sr" for="pq">Search projects, skills and sections</label>
+  <input id="pq" type="search" placeholder="Jump to a project, skill or section" autocomplete="off">
+  <ul id="pres" role="listbox"></ul>
+</dialog>
+
+<script src="app.js"></script>
+</body>
+</html>
