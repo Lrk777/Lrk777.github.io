@@ -89,5 +89,83 @@
         "text": "PostgreSQL warehouse, FastAPI service in Docker and a 500-user load test in CI."
       }
     ]
-  }
+  },
+  "pipeline": [
+    {
+      "step": "Source",
+      "icon": "db",
+      "line": "APIs, CSV exports and open data",
+      "tools": [
+        "REST APIs",
+        "CSV",
+        "Open data portals"
+      ],
+      "proof": [
+        "York's course-calendar API: 4 calendar years, 4,109 program versions",
+        "Statistics Canada food prices, NOAA hurricane tracks, Iowa liquor sales",
+        "Themis: CSV exports + a REST API across 3 sources"
+      ]
+    },
+    {
+      "step": "Ingest",
+      "icon": "pipe",
+      "line": "Scheduled, polite and idempotent",
+      "tools": [
+        "Python",
+        "GitHub Actions",
+        "Retries & caching"
+      ],
+      "proof": [
+        "~43,500 API requests at 1 per second with 0 failures (York Degree Agent)",
+        "Themis: pagination checks and idempotent loads; prep cut from 150 to 25 minutes",
+        "Weekly scheduled refreshes on GitHub Actions"
+      ]
+    },
+    {
+      "step": "Validate",
+      "icon": "check",
+      "line": "Data-quality checks that fail loudly",
+      "tools": [
+        "pytest",
+        "Pandera",
+        "DQ reports"
+      ],
+      "proof": [
+        "Themis: isolated 1,040 duplicate timestamps, traced 73% to repeated API pages",
+        "Commercial Insights Workbench: 77.6% of lines had no cost, so margin was held back",
+        "Epineuron: removed 240 duplicates and merged 18 inconsistent labels"
+      ]
+    },
+    {
+      "step": "Model",
+      "icon": "layers",
+      "line": "SQL models and warehouses",
+      "tools": [
+        "SQL",
+        "dbt",
+        "DuckDB",
+        "PostgreSQL"
+      ],
+      "proof": [
+        "York Degree Agent: PostgreSQL warehouse with versioned migrations",
+        "Open Lab Animals Canada: dbt models on DuckDB",
+        "1.47M grocery transactions modelled in SQL (CPG lab)"
+      ]
+    },
+    {
+      "step": "Serve",
+      "icon": "chart",
+      "line": "Dashboards, apps and APIs people use",
+      "tools": [
+        "Dashboards",
+        "FastAPI",
+        "Docker"
+      ],
+      "proof": [
+        "6 live dashboards and apps on the web",
+        "FastAPI service in Docker with a 500-user load test in CI",
+        "Epineuron: 6-metric dashboard, monthly reporting 3 hours → 45 minutes"
+      ]
+    }
+  ]
 }
