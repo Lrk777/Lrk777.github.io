@@ -1,167 +1,359 @@
-/* Portfolio front end: renders everything from data.json (rebuilt weekly from GitHub). */
+/* Lavanya Kumar portfolio. Everything renders from data.json, which GitHub Actions rebuilds every week. */
 const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const h = (tag, attrs = {}, ...kids) => {
   const e = document.createElement(tag);
   for (const [k, v] of Object.entries(attrs)) {
     if (v == null || v === false) continue;
-    if (k === "class") e.className = v; else if (k.startsWith("on")) e.addEventListener(k.slice(2), v); else e.setAttribute(k, v === true ? "" : v);
+    if (k === "class") e.className = v;
+    else if (k === "html") e.innerHTML = v;
+    else if (k.startsWith("on")) e.addEventListener(k.slice(2), v);
+    else e.setAttribute(k, v === true ? "" : v);
   }
   for (const k of kids.flat()) if (k != null && k !== false) e.append(k.nodeType ? k : document.createTextNode(k));
   return e;
 };
-const fmtDate = iso => iso ? new Date(iso).toLocaleDateString("en-CA", {year: "numeric", month: "short", day: "numeric"}) : "";
-const ago = iso => {
-  if (!iso) return "";
-  const d = Math.round((Date.now() - new Date(iso)) / 864e5);
-  return d <= 0 ? "today" : d === 1 ? "yesterday" : d < 30 ? d + " days ago" : d < 365 ? Math.round(d / 30) + " mo ago" : Math.round(d / 365) + " yr ago";
+const svg = d => h("span", {html: `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`}).firstChild;
+const ICON = {
+  chart: '<path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/>',
+  pipe: '<rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/><path d="M7 10v4M17 10v4"/>',
+  spark: '<path d="M12 3l1.8 5.4L19 10l-5.2 1.6L12 17l-1.8-5.4L5 10l5.2-1.6z"/>',
+  bot: '<rect x="4" y="8" width="16" height="11" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01"/>',
+  code: '<path d="M8 8l-4 4 4 4M16 8l4 4-4 4"/>',
+  tool: '<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L4 17v3h3l5.3-5.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/>',
+  mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
+  in: '<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/>',
+  gh: '<path d="M9 19c-4 1.5-4-2-6-2.5M15 21v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.3 4.3 0 0 0-.1-3.2s-1-.3-3.4 1.3a11.7 11.7 0 0 0-6.2 0C6.6 2.8 5.6 3.1 5.6 3.1a4.3 4.3 0 0 0-.1 3.2A4.6 4.6 0 0 0 4.2 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>',
+  arrow: '<path d="M7 17L17 7M8 7h9v9"/>'
 };
-let D, cat = "all", skill = null, query = "";
+const fmtDate = iso => iso ? new Date(iso).toLocaleDateString("en-CA", {year: "numeric", month: "short", day: "numeric"}) : "";
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let D;
 
+function toast(t) { const e = $("#toast"); e.textContent = t; e.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.remove("on"), 1800); }
 const liveLabel = p => p.live_label || ((p.live || "").includes("github.io") ? "Live dashboard" : "Project site");
 
-function shotEl(p, cls = "shot") {
-  return p.shot ? h("div", {class: cls}, h("img", {src: p.shot, alt: "", loading: "lazy"})) : h("div", {class: cls + " ph", "aria-hidden": "true"}, p.stat);
-}
-function tags(p) {
-  return h("div", {class: "tagrow"}, p.live ? h("span", {class: "tag live"}, "● " + liveLabel(p)) : null,
-    ...p.cats.map(c => h("span", {class: "tag"}, D.categories[c])));
-}
-function card(p, big) {
-  return h("button", {class: "card", type: "button", onclick: () => openProject(p.slug), "aria-label": p.title + ": open details"},
-    big ? shotEl(p) : null,
-    h("div", {class: "card-body"}, tags(p), h("h3", {}, p.title), h("p", {class: "q"}, p.question),
-      h("div", {class: "big"}, h("b", {}, p.stat), h("span", {}, p.stat_label))));
+/* ---------- background constellation ---------- */
+function network(words) {
+  const c = $("#net"), x = c.getContext("2d");
+  let W, H, dpr, nodes = [], mouse = {x: -999, y: -999};
+  const col = () => getComputedStyle(document.documentElement).getPropertyValue("--net").trim();
+  function size() {
+    dpr = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight;
+    c.width = W * dpr; c.height = H * dpr; x.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const n = Math.round(Math.min(90, W * H / 16000));
+    nodes = Array.from({length: n}, (_, i) => ({x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .25, vy: (Math.random() - .5) * .25,
+      w: i < words.length * 1.4 ? words[i % words.length] : null, r: Math.random() * 1.4 + .8}));
+  }
+  let scrollY0 = scrollY;
+  function frame() {
+    const rgb = col(), dy = (scrollY - scrollY0) * .15; scrollY0 = scrollY;
+    x.clearRect(0, 0, W, H);
+    for (const p of nodes) {
+      p.x += p.vx; p.y += p.vy - dy;
+      const mx = p.x - mouse.x, my = p.y - mouse.y, md = Math.hypot(mx, my);
+      if (md < 140) { p.x += mx / md * .9; p.y += my / md * .9; }
+      if (p.x < -20) p.x = W + 20; if (p.x > W + 20) p.x = -20; if (p.y < -20) p.y = H + 20; if (p.y > H + 20) p.y = -20;
+    }
+    for (let i = 0; i < nodes.length; i++) for (let j = i + 1; j < nodes.length; j++) {
+      const a = nodes[i], b = nodes[j], d = Math.hypot(a.x - b.x, a.y - b.y);
+      if (d < 130) { x.strokeStyle = `rgba(${rgb},${(1 - d / 130) * .22})`; x.lineWidth = 1; x.beginPath(); x.moveTo(a.x, a.y); x.lineTo(b.x, b.y); x.stroke(); }
+    }
+    x.font = "11px JetBrains Mono, monospace";
+    for (const p of nodes) {
+      x.fillStyle = `rgba(${rgb},${p.w ? .6 : .4})`; x.beginPath(); x.arc(p.x, p.y, p.w ? 2.4 : p.r, 0, 7); x.fill();
+      if (p.w) { x.fillStyle = `rgba(${rgb},.32)`; x.fillText(p.w, p.x + 7, p.y + 4); }
+    }
+    if (!reduce) requestAnimationFrame(frame);
+  }
+  addEventListener("resize", size); addEventListener("pointermove", e => { mouse = {x: e.clientX, y: e.clientY}; });
+  size(); frame();
 }
 
+/* ---------- small effects ---------- */
+function typer(words) {
+  const el = $("#typed"); let w = 0, i = 0, del = false;
+  if (reduce) { el.textContent = words[0]; return; }
+  (function tick() {
+    const s = words[w]; el.textContent = s.slice(0, i);
+    if (!del && i++ === s.length) { del = true; return setTimeout(tick, 1600); }
+    if (del && i-- === 0) { del = false; w = (w + 1) % words.length; i = 0; }
+    setTimeout(tick, del ? 40 : 85);
+  })();
+}
+function countUp(el, txt) {
+  const m = txt.match(/^([^\d]*)([\d,.]+)(.*)$/);
+  if (!m || reduce) { el.textContent = txt; return; }
+  const target = parseFloat(m[2].replace(/,/g, "")), dec = (m[2].split(".")[1] || "").length, comma = m[2].includes(",");
+  const t0 = performance.now(), dur = 1500;
+  (function step(t) {
+    const k = Math.min(1, (t - t0) / dur), v = target * (1 - Math.pow(1 - k, 3));
+    let s = v.toFixed(dec); if (comma) s = Number(s).toLocaleString("en-CA", {minimumFractionDigits: dec, maximumFractionDigits: dec});
+    el.textContent = m[1] + s + m[3]; if (k < 1) requestAnimationFrame(step);
+  })(t0);
+}
+function interactions(root = document) {
+  $$(".spot", root).forEach(el => el.addEventListener("pointermove", e => {
+    const r = el.getBoundingClientRect(); el.style.setProperty("--mx", e.clientX - r.left + "px"); el.style.setProperty("--my", e.clientY - r.top + "px");
+  }));
+  if (reduce || matchMedia("(hover: none)").matches) return;
+  $$(".tilt", root).forEach(el => {
+    const base = getComputedStyle(el).transform === "none" ? "" : el.classList.contains("doc") ? "rotate(-4deg) " : "";
+    el.addEventListener("pointermove", e => {
+      const r = el.getBoundingClientRect(), px = (e.clientX - r.left) / r.width - .5, py = (e.clientY - r.top) / r.height - .5;
+      el.style.transform = `${base}perspective(900px) rotateY(${px * 8}deg) rotateX(${-py * 8}deg)`;
+    });
+    el.addEventListener("pointerleave", () => { el.style.transform = ""; });
+  });
+  $$(".magnet", root).forEach(el => {
+    el.addEventListener("pointermove", e => { const r = el.getBoundingClientRect(); el.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .18}px,${(e.clientY - r.top - r.height / 2) * .25}px)`; });
+    el.addEventListener("pointerleave", () => { el.style.transform = ""; });
+  });
+}
+function reveals() {
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add("in");
+    if (e.target.dataset.count) countUp(e.target.querySelector("b"), e.target.dataset.count);
+    io.unobserve(e.target);
+  }), {threshold: .15, rootMargin: "0px 0px -40px 0px"});
+  $$(".reveal,.title,.stat,.doc").forEach(el => io.observe(el));
+}
+
+/* ---------- hero ---------- */
 function renderHero() {
-  $("#name").textContent = D.name; $("#role").textContent = D.role; $("#headline").textContent = D.headline; $("#status").textContent = D.status;
-  for (const id of ["#cta-linkedin", "#li2"]) $(id).href = D.linkedin;
-  for (const id of ["#cta-github", "#gh2"]) $(id).href = "https://github.com/" + D.github_user;
-  $("#mail").href = "mailto:" + D.email;
-  const interns = D.experience.filter(e => /intern/i.test(e.role)).length;
-  const stats = [[D.projects.length, "projects on real data"], [D.projects.filter(p => (p.live || "").includes("github.io")).length, "live dashboards and apps"],
-    [interns, "data, AI and operations internships"], [D.repo_count || D.projects.filter(p => p.repo).length, "public repos on GitHub"]];
-  $("#stats").replaceChildren(...stats.map(([n, l]) => h("div", {class: "stat"}, h("b", {}, String(n)), h("span", {}, l))));
-  const act = D.activity && D.activity.length ? D.activity : D.projects.filter(p => p.repo).slice(0, 5).map(p => ({name: p.repo, url: p.code, updated: p.updated}));
-  $("#activity").replaceChildren(...act.map(a => h("li", {}, h("a", {href: a.url}, a.name), a.updated ? h("time", {datetime: a.updated}, ago(a.updated)) : null)));
-  $("#refresh").textContent = "Refreshed from GitHub every week" + (D.built ? " · last update " + fmtDate(D.built) : "");
+  const [first, ...rest] = D.name.split(" ");
+  $("#first").textContent = first; $("#last").textContent = rest.join(" ");
+  $("#loc").textContent = D.location; $("#school").textContent = D.education.degree.replace("Bachelor of", "B.") + " · York";
+  $("#lede").textContent = D.headline + " " + D.status + ".";
+  $("#top-gh").href = "https://github.com/" + D.github_user;
+  typer(D.typed_roles);
+  const box = $("#id-in");
+  if (D.photo) box.append(h("img", {src: D.photo, alt: "Photo of " + D.name}));
+  else {
+    const pins = D.projects.filter(p => p.featured);
+    box.append(h("div", {class: "port"},
+      h("small", {}, "Data portrait"),
+      h("div", {class: "mono-big"}, "LK"),
+      h("div", {}, h("b", {style: "font:700 18px var(--head)"}, D.role)),
+      h("div", {class: "kpi"}, ...pins.slice(0, 2).map(p => h("div", {}, h("b", {}, p.stat), h("span", {}, p.title)))),
+      h("div", {class: "kpi"}, ...pins.slice(2, 4).map(p => h("div", {}, h("b", {}, p.stat), h("span", {}, p.title))))));
+  }
+  $("#cap1").textContent = D.card_label[0]; $("#cap2").textContent = D.card_label[1];
+  $("#avail").replaceChildren(...D.availability.map(a => h("i", {}, a)));
+  $("#stats").replaceChildren(...D.stats.map(s => h("div", {class: "stat spot", "data-count": s.value}, h("b", {}, s.value), h("span", {}, s.label))));
 }
 
-function matches(p) {
-  if (cat !== "all" && !p.cats.includes(cat)) return false;
-  if (skill && !p.skills.includes(skill)) return false;
-  if (!query) return true;
-  const hay = [p.title, p.question, p.summary, p.stat_label, ...p.skills, ...p.stack, ...p.points].join(" ").toLowerCase();
-  return query.split(/\s+/).every(w => hay.includes(w));
+/* ---------- about + terminal ---------- */
+const BOLD = ["Karan Surgicals", "data analyst intern", "data engineer intern", "AI automation intern", "IT help desk at York", "Data Science program"];
+function bolden(text) {
+  const re = new RegExp("(" + BOLD.map(b => b.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|") + ")", "g");
+  return text.split(re).map(part => BOLD.includes(part) ? h("b", {}, part) : part);
 }
-function renderWork() {
-  $("#featured").replaceChildren(...D.projects.filter(p => p.featured).map(p => card(p, true)));
-  const counts = {all: D.projects.length};
-  D.projects.forEach(p => p.cats.forEach(c => counts[c] = (counts[c] || 0) + 1));
-  $("#filters").replaceChildren(...[["all", "All projects"], ...Object.entries(D.categories)].map(([k, label]) =>
-    h("button", {class: "chip", type: "button", "aria-pressed": String(cat === k), onclick: () => { cat = k; renderWork(); }}, `${label} (${counts[k] || 0})`)));
-  const list = D.projects.filter(matches);
-  $("#grid").replaceChildren(...list.map(p => card(p, false)));
-  $("#empty").hidden = list.length > 0;
-  const as = $("#active-skill");
-  as.hidden = !skill;
-  if (skill) as.replaceChildren("Showing projects that use ", h("b", {}, skill), ".", h("button", {class: "linkbtn", type: "button", onclick: () => { skill = null; renderWork(); renderSkills(); }}, "Clear"));
+function renderAbout() {
+  $("#about-title").textContent = D.about_title;
+  $("#story").replaceChildren(...D.about.map(t => h("p", {}, ...bolden(t))), h("p", {}, h("b", {}, "What I like: "), D.likes), h("p", {}, h("b", {}, "What I don't: "), D.dislikes));
+  $("#focus").replaceChildren(...D.focus.map(f => h("div", {class: "fcard spot reveal"}, h("div", {class: "ic"}, svg(ICON[f.icon])), h("h3", {}, f.title), h("p", {}, f.text))));
+  terminal();
+}
+function terminal() {
+  const out = $("#term-out"), user = D.github_user.toLowerCase();
+  $("#term-host").textContent = `${user}@portfolio:~`;
+  const pins = D.projects.filter(p => p.featured);
+  const cmds = {
+    about: () => [[`${D.name}`, "hl"], `${D.role}, ${D.location}.`, `${D.education.degree}, ${D.education.school}. ${D.education.when}.`, D.headline],
+    skills: () => D.skill_groups.map(g => [`${g.name.padEnd(22)} ${g.skills.join(", ")}`]),
+    projects: () => [["Pinned:", "hl"], ...pins.map((p, i) => `  0${i + 1}  ${p.title.padEnd(26)} ${p.stat} ${p.stat_label}`), [`+ ${D.projects.length - pins.length} more. Type: open <number>`, "dim"]],
+    experience: () => D.experience.map(e => `${e.when.padEnd(20)} ${e.role}, ${e.org.split(",")[0]}`),
+    education: () => [`${D.education.degree}`, `${D.education.school} · ${D.education.when}`],
+    contact: () => [`email     ${D.email}`, `linkedin  ${D.linkedin}`, `github    https://github.com/${D.github_user}`],
+    sql: () => [["SELECT title, stat FROM projects WHERE featured ORDER BY 1;", "dim"], ...pins.slice().sort((a, b) => a.title.localeCompare(b.title)).map(p => `| ${p.title.padEnd(26)} | ${p.stat.padStart(6)} |`), [`(${pins.length} rows)`, "ok"]],
+    theme: () => { $("#theme").click(); return [["Theme switched.", "ok"]]; },
+    help: () => [["Commands: " + Object.keys(cmds).concat("open <n>").join("  "), "dim"]],
+    clear: () => { out.replaceChildren(); return []; }
+  };
+  function run(raw, echo = true) {
+    const q = raw.trim().toLowerCase(); if (!q) return;
+    if (echo) out.append(h("div", {class: "cmd"}, raw));
+    let lines;
+    const m = q.match(/^open\s+0?(\d+)$/);
+    if (m) { const p = D.projects[+m[1] - 1]; lines = p ? [[`Opening ${p.title}…`, "ok"]] : [["No project with that number.", "dim"]]; if (p) setTimeout(() => openProject(p.slug), 250); }
+    else lines = cmds[q] ? cmds[q]() : [[`command not found: ${q}. Try "help".`, "dim"]];
+    for (const l of lines) { const [t, c] = Array.isArray(l) ? l : [l]; out.append(h("div", {class: c || ""}, t)); }
+    out.scrollTop = out.scrollHeight;
+  }
+  $("#term-form").addEventListener("submit", e => { e.preventDefault(); run($("#term-q").value); $("#term-q").value = ""; });
+  $("#term-chips").replaceChildren(...["about", "skills", "projects", "experience", "sql", "contact", "theme", "clear"].map(c => h("button", {type: "button", onclick: () => run(c)}, c)));
+  run("about");
+}
+
+/* ---------- projects ---------- */
+const catLabel = p => p.cats.map(c => D.categories[c]).join(" · ");
+function pinCard(p, i) {
+  const img = h("div", {class: "img"}, p.shot ? h("img", {src: p.shot, alt: `Screenshot of the ${p.title} ${liveLabel(p).toLowerCase()}`, loading: "lazy"}) : h("div", {class: "ph"}, p.stat),
+    h("span", {class: "plus"}, svg(ICON.plus)));
+  return h("button", {class: "pcard spot reveal" + (i === 0 ? " hero-card" : ""), type: "button", onclick: () => openProject(p.slug), "aria-label": `Open case study: ${p.title}`},
+    img,
+    h("div", {class: "pbody"}, h("span", {class: "num"}, String(i + 1).padStart(2, "0")), h("h3", {}, p.title), h("p", {}, p.question),
+      h("div", {class: "big"}, h("b", {}, p.stat), h("span", {}, p.stat_label)),
+      h("span", {class: "kind"}, catLabel(p)),
+      h("div", {class: "tags"}, p.live ? h("span", {class: "tag live"}, "● " + liveLabel(p)) : null, ...p.stack.slice(0, 3).map(s => h("span", {class: "tag"}, s)))));
+}
+let cat = "all";
+function renderProjects() {
+  const pins = D.projects.filter(p => p.featured), rest = D.projects.filter(p => !p.featured);
+  $("#proj-sub").textContent = `${pins.length} pinned projects and ${rest.length} more, all on real data. Open any project to see the question, how I answered it and what I found.`;
+  $("#pinned").replaceChildren(...pins.map(pinCard));
+  const counts = {all: rest.length}; rest.forEach(p => p.cats.forEach(c => counts[c] = (counts[c] || 0) + 1));
+  $("#filters").replaceChildren(...[["all", "All"], ...Object.entries(D.categories)].filter(([k]) => counts[k]).map(([k, l]) =>
+    h("button", {class: "chip", type: "button", "aria-pressed": String(cat === k), onclick: () => { cat = k; renderList(); $$("#filters .chip").forEach(b => b.setAttribute("aria-pressed", String(b.textContent.startsWith(k === "all" ? "All" : D.categories[k])))); }}, `${l} (${counts[k]})`)));
+  renderList();
   const nw = D.new_repos || [];
   $("#new-wrap").hidden = !nw.length;
-  $("#new").replaceChildren(...nw.map(r => h("a", {class: "card", href: r.homepage || r.url},
-    h("div", {class: "card-body"}, h("div", {class: "tagrow"}, h("span", {class: "tag live"}, "New"), r.language ? h("span", {class: "tag"}, r.language) : null),
-      h("h3", {}, r.name.replace(/-/g, " ")), h("p", {class: "q"}, r.description || "Recently published on GitHub."),
-      h("div", {class: "big"}, h("span", {}, "Added " + fmtDate(r.created)))))));
+  $("#new").replaceChildren(...nw.map(r => h("a", {href: r.homepage || r.url, class: "spot"},
+    h("span", {class: "tag live"}, "New · " + fmtDate(r.created)), h("h4", {style: "font:700 17px var(--head);margin:10px 0 4px"}, r.name.replace(/-/g, " ")),
+    h("p", {style: "margin:0;color:var(--muted);font-size:14px"}, r.description || "Recently published on GitHub."))));
+}
+function renderList() {
+  const rest = D.projects.filter(p => !p.featured && (cat === "all" || p.cats.includes(cat)));
+  $("#plist").replaceChildren(...rest.map(p => h("li", {class: "prow", tabindex: "0", role: "button", "aria-label": `Open ${p.title}`,
+    onclick: () => openProject(p.slug), onkeydown: e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openProject(p.slug); } }},
+    h("span", {class: "n"}, String(D.projects.indexOf(p) + 1).padStart(2, "0")),
+    h("div", {}, h("h4", {}, p.title), h("p", {class: "q"}, p.question)),
+    h("div", {class: "st"}, h("b", {}, p.stat), h("span", {}, p.stat_label)),
+    h("span", {class: "go"}, svg(ICON.arrow)))));
 }
 
-function evidence(s) {
-  return {projects: D.projects.filter(p => p.skills.includes(s)), jobs: D.experience.filter(e => e.skills.includes(s))};
-}
-function renderSkills() {
-  $("#skill-groups").replaceChildren(...D.skill_groups.map(g => h("div", {class: "sgroup"}, h("h3", {}, g.name),
-    ...g.skills.flatMap(s => {
-      const ev = evidence(s), on = skill === s, n = ev.projects.length + ev.jobs.length;
-      const btn = h("button", {class: "skill", type: "button", "aria-pressed": String(on), "aria-expanded": String(on), onclick: () => { skill = on ? null : s; renderSkills(); renderWork(); }},
-        h("span", {}, s), h("span", {class: "n", title: `${ev.projects.length} projects, ${ev.jobs.length} jobs`}, `${n} proof${n === 1 ? "" : "s"}`));
-      if (!on) return [btn];
-      return [btn, h("div", {class: "evidence"},
-        ev.jobs.length ? h("div", {}, "Used at: ", ev.jobs.map(j => j.org.split(",")[0]).join(", ")) : null,
-        ev.projects.length ? h("div", {}, "Projects: ", ...ev.projects.flatMap((p, i) => [i ? ", " : "", h("a", {href: "#p/" + p.slug}, p.title)])) : null,
-        ev.projects.length ? h("button", {class: "linkbtn", type: "button", onclick: () => { $("#projects").scrollIntoView(); }}, "Show these projects") : null)];
-    }))));
-  $("#learning").textContent = "Learning now: " + D.learning.join(", ");
-}
-
-function renderRest() {
-  $("#timeline").replaceChildren(...D.experience.map(e => h("li", {class: "job"},
-    h("div", {class: "job-head"}, h("h3", {}, e.role, " · ", h("span", {class: "org"}, e.org)), h("time", {}, e.when)),
-    h("p", {}, e.summary), e.points.length ? h("ul", {}, ...e.points.map(x => h("li", {}, x))) : null)));
-  $("#edu").replaceChildren(h("div", {}, h("p", {class: "eyebrow"}, "Education"), h("b", {}, D.education.degree), h("div", {}, D.education.school)), h("time", {}, D.education.when));
-  $("#story").replaceChildren(...D.about.map(t => h("p", {}, t)));
-  $("#likes").textContent = D.likes; $("#dislikes").textContent = D.dislikes;
-  $("#reflect").replaceChildren(...D.reflections.map(r => h("div", {}, h("b", {}, r.title), h("p", {}, r.text))));
-  $("#contact-status").textContent = D.status + ". Happy to walk you through any project.";
-  $("#foot").textContent = `© ${new Date().getFullYear()} ${D.name} · ${D.location} · This site rebuilds itself from GitHub every week.`;
-}
-
-/* project details */
+/* ---------- project modal ---------- */
 const modal = $("#modal");
 function openProject(slug) {
   const p = D.projects.find(x => x.slug === slug); if (!p) return;
-  $("#m-body").replaceChildren(p.shot ? shotEl(p, "m-shot") : null, h("div", {class: "m-body"}, tags(p), h("h2", {id: "m-title"}, p.title),
-    h("p", {class: "q"}, h("b", {}, "The question: "), p.question),
-    h("div", {class: "big"}, h("b", {}, p.stat), h("span", {}, p.stat_label)),
-    h("p", {}, p.summary), p.points.length ? h("ul", {}, ...p.points.map(x => h("li", {}, x))) : null,
-    h("div", {class: "tagrow"}, ...p.stack.map(s => h("span", {class: "tag"}, s))),
-    h("div", {class: "m-links"}, p.live ? h("a", {class: "btn primary", href: p.live}, "Open " + liveLabel(p).toLowerCase()) : null,
-      p.code ? h("a", {class: "btn", href: p.code}, "View the code") : null),
-    p.updated ? h("p", {class: "refresh"}, "Last updated on GitHub " + fmtDate(p.updated)) : null));
+  $("#m-body").replaceChildren(...[
+    p.shot ? h("div", {class: "m-img"}, h("img", {src: p.shot, alt: `Screenshot of ${p.title}`})) : null,
+    h("div", {class: "m-b"},
+      h("span", {class: "num"}, catLabel(p)), h("h2", {id: "m-title"}, p.title),
+      h("div", {class: "big"}, h("b", {}, p.stat), h("span", {}, p.stat_label)),
+      h("div", {class: "m-grid"},
+        h("div", {}, h("h4", {}, "The question"), h("p", {}, p.question), h("h4", {}, "What I did"), h("p", {}, p.summary),
+          p.points.length ? [h("h4", {}, "What I found"), h("ul", {}, ...p.points.map(x => h("li", {}, x)))] : null),
+        h("div", {}, h("h4", {}, "Stack"), h("div", {class: "tags"}, ...p.stack.map(s => h("span", {class: "tag"}, s))),
+          h("h4", {}, "Skills shown"), h("div", {class: "tags"}, ...p.skills.map(s => h("span", {class: "tag"}, s))),
+          h("h4", {}, "Links"), h("div", {class: "btns"},
+            p.live ? h("a", {class: "btn primary", href: p.live, target: "_blank", rel: "noopener"}, "Open " + liveLabel(p).toLowerCase()) : null,
+            p.code ? h("a", {class: "btn ghost", href: p.code, target: "_blank", rel: "noopener"}, "View the code") : null),
+          p.updated ? h("p", {style: "font:12px var(--mono);color:var(--muted);margin-top:8px"}, "Last updated on GitHub " + fmtDate(p.updated)) : null)))].filter(Boolean));
   if (location.hash !== "#p/" + slug) history.replaceState(null, "", "#p/" + slug);
   if (!modal.open) modal.showModal();
+  modal.scrollTop = 0;
 }
 modal.addEventListener("close", () => { if (location.hash.startsWith("#p/")) history.replaceState(null, "", location.pathname); });
 modal.addEventListener("click", e => { if (e.target === modal) modal.close(); });
 $("#m-close").addEventListener("click", () => modal.close());
 addEventListener("hashchange", () => { const m = location.hash.match(/^#p\/(.+)$/); if (m) openProject(m[1]); });
 
-/* search palette (Cmd/Ctrl + K) */
-const pal = $("#palette"); let pItems = [], pSel = 0;
-function paletteItems() {
-  return [...D.projects.map(p => ({label: p.title, kind: "Project", go: () => openProject(p.slug)})),
-    ...D.skill_groups.flatMap(g => g.skills).map(s => ({label: s, kind: "Skill", go: () => { skill = s; renderSkills(); renderWork(); $("#skills").scrollIntoView(); }})),
-    ...[["Work", "#work"], ["Skills", "#skills"], ["Experience", "#experience"], ["About", "#about"], ["Contact", "#contact"]].map(([l, id]) => ({label: l, kind: "Section", go: () => $(id).scrollIntoView()}))];
+/* ---------- experience timeline ---------- */
+function renderJobs() {
+  $("#jobs").replaceChildren(...D.experience.map(e => h("article", {class: "job reveal"},
+    h("div", {}, h("div", {class: "when"}, e.when), h("div", {class: "org"}, e.org)),
+    h("div", {}, h("h3", {}, e.role), h("p", {}, e.summary), e.points.length ? h("ul", {}, ...e.points.map(x => h("li", {}, x))) : null,
+      h("div", {class: "tags"}, ...e.skills.map(s => h("span", {class: "tag"}, s)))))));
 }
-function renderPalette() {
-  const q = $("#pq").value.toLowerCase().trim();
-  pItems = paletteItems().filter(i => !q || i.label.toLowerCase().includes(q)).slice(0, 12);
-  pSel = Math.min(pSel, Math.max(0, pItems.length - 1));
-  $("#pres").replaceChildren(...pItems.map((i, n) => h("li", {role: "option", "aria-selected": String(n === pSel), onclick: () => choose(n)}, i.label, h("span", {}, i.kind))));
+function timelineScroll() {
+  const tl = $("#tl"), r = tl.getBoundingClientRect(), mid = innerHeight * .6;
+  const k = Math.max(0, Math.min(1, (mid - r.top) / r.height));
+  $("#tl-fill").style.height = k * 100 + "%";
+  $$(".job").forEach(j => j.classList.toggle("lit", j.getBoundingClientRect().top + 40 < mid));
 }
-function choose(n) { const i = pItems[n]; if (!i) return; pal.close(); i.go(); }
-function openPalette() { $("#pq").value = ""; pSel = 0; renderPalette(); pal.showModal(); $("#pq").focus(); }
-$("#open-palette").addEventListener("click", openPalette);
-$("#pq").addEventListener("input", () => { pSel = 0; renderPalette(); });
-$("#pq").addEventListener("keydown", e => {
-  if (e.key === "ArrowDown") { pSel = Math.min(pSel + 1, pItems.length - 1); renderPalette(); e.preventDefault(); }
-  if (e.key === "ArrowUp") { pSel = Math.max(pSel - 1, 0); renderPalette(); e.preventDefault(); }
-  if (e.key === "Enter") { choose(pSel); e.preventDefault(); }
-});
-pal.addEventListener("click", e => { if (e.target === pal) pal.close(); });
-addEventListener("keydown", e => { if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") { e.preventDefault(); pal.open ? pal.close() : openPalette(); } });
 
-/* theme */
+/* ---------- case study ---------- */
+function renderCase() {
+  const c = D.case_study, p = D.projects.find(x => x.slug === c.slug);
+  const years = [["FW23/24", 96.4], ["FW24/25", 95.3], ["FW25/26", 95.1], ["FW26/27", 95.1]];
+  $("#doc").replaceChildren(
+    h("div", {class: "dh"}, h("span", {}, "CASE STUDY"), h("span", {}, "LRK777 · 2026")),
+    h("h4", {}, p.title), h("p", {class: "ds"}, "Program rules checked automatically, by calendar year (first full build)"),
+    h("div", {class: "bars"}, ...years.map(([y, v], i) => h("i", {title: `${y}: ${v}%`, style: `height:${v}%;transition-delay:${i * .15}s`}, h("em", {}, v + "%")))),
+    h("div", {style: "display:flex;justify-content:space-between;font:10px var(--mono);color:#8a88a6"}, ...years.map(([y]) => h("span", {}, y))),
+    h("div", {class: "dl"}), h("div", {class: "dl s"}), h("div", {class: "dl"}), h("div", {class: "dl t"}),
+    h("span", {class: "stamp"}, "LIVE"));
+  $("#case-title").textContent = c.title;
+  $("#case-badges").replaceChildren(...c.badges.map(b => h("span", {}, b)));
+  $("#case-text").textContent = c.text; $("#case-note").textContent = c.note;
+  $("#case-open").href = p.live; $("#case-code").href = p.code || "#";
+  $("#parts").replaceChildren(...c.parts.map((x, i) => {
+    const b = h("button", {class: "part", type: "button", "aria-expanded": String(i === 0)}, h("i", {}, String(i + 1).padStart(2, "0")), h("div", {}, h("b", {}, x.label), h("span", {}, x.text)));
+    b.addEventListener("click", () => $$("#parts .part").forEach(o => o.setAttribute("aria-expanded", String(o === b && b.getAttribute("aria-expanded") !== "true"))));
+    return b;
+  }));
+}
+
+/* ---------- skills ---------- */
+let skill = null;
+const GROUP_ICON = ["code", "pipe", "spark", "chart"];
+function renderSkills() {
+  $("#tools").replaceChildren(...D.skill_groups.map((g, gi) => {
+    const box = h("div", {class: "tgroup spot reveal in"}, h("h3", {}, h("span", {class: "ic"}, svg(ICON[GROUP_ICON[gi] || "tool"])), g.name));
+    for (const s of g.skills) {
+      const proj = D.projects.filter(p => p.skills.includes(s)), jobs = D.experience.filter(e => e.skills.includes(s)), n = proj.length + jobs.length;
+      box.append(h("button", {class: "sk", type: "button", "aria-pressed": String(skill === s), onclick: () => { skill = skill === s ? null : s; renderSkills(); interactions($("#tools")); }}, s, h("em", {}, String(n))));
+    }
+    if (skill && g.skills.includes(skill)) {
+      const proj = D.projects.filter(p => p.skills.includes(skill)), jobs = D.experience.filter(e => e.skills.includes(skill));
+      box.append(h("div", {class: "ev"},
+        jobs.length ? h("div", {}, h("b", {}, "Used at: "), jobs.map(j => j.org.split(",")[0]).join(", ")) : null,
+        proj.length ? h("div", {}, h("b", {}, "Projects: "), ...proj.flatMap((p, i) => [i ? ", " : "", h("a", {href: "#p/" + p.slug}, p.title)])) : null));
+    }
+    return box;
+  }));
+  $("#learning").textContent = "Learning now: " + D.learning.join(", ") + ".";
+}
+
+/* ---------- education, reflections, contact ---------- */
+function renderRest() {
+  $("#edu-main").replaceChildren(h("span", {class: "when"}, D.education.when), h("h3", {}, D.education.degree), h("span", {class: "org"}, D.education.school),
+    h("p", {}, "I started in engineering, switched when York introduced the Data Science program, and haven't looked back. My coursework, research and projects all point the same way: real data, a clear question, and a recommendation someone can act on."));
+  $("#edu-side").replaceChildren(h("h4", {}, "Interests"), h("p", {}, D.interests), h("h4", {}, "Currently learning"), h("p", {}, D.learning.join(", ")));
+  $("#reflect").replaceChildren(...D.reflections.map(r => h("div", {class: "rcard spot reveal"}, h("b", {}, r.title), h("p", {}, r.text))));
+  $("#contact-text").textContent = `${D.status}. Based in ${D.location}. Happy to walk you through any project.`;
+  const copy = (v, label) => h("button", {class: "act", type: "button", onclick: e => { e.preventDefault(); navigator.clipboard?.writeText(v).then(() => toast(label + " copied")); }}, "Copy");
+  const li = D.linkedin.replace(/\/$/, "").split("/").pop();
+  $("#ccards").replaceChildren(
+    h("a", {class: "cc", href: "mailto:" + D.email}, h("span", {class: "ic"}, svg(ICON.mail)), h("div", {}, h("small", {}, "Email"), h("b", {}, D.email)), copy(D.email, "Email")),
+    h("a", {class: "cc", href: D.linkedin, target: "_blank", rel: "noopener"}, h("span", {class: "ic"}, svg(ICON.in)), h("div", {}, h("small", {}, "LinkedIn"), h("b", {}, D.name)), h("span", {class: "act"}, "↗")),
+    h("a", {class: "cc", href: "https://github.com/" + D.github_user, target: "_blank", rel: "noopener"}, h("span", {class: "ic"}, svg(ICON.gh)), h("div", {}, h("small", {}, "GitHub"), h("b", {}, D.github_user)), h("span", {class: "act"}, "↗")));
+  $("#foot").textContent = `© ${new Date().getFullYear()} ${D.name} · Rebuilt from GitHub every week${D.built ? " · last update " + fmtDate(D.built) : ""}`;
+}
+
+/* ---------- nav dots, progress ---------- */
+function navDots() {
+  const secs = $$("main section[data-label]");
+  $("#dots").replaceChildren(...secs.map(s => h("a", {href: "#" + s.id, "aria-label": s.dataset.label}, h("i"), h("span", {}, s.dataset.label))));
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) $$("#dots a").forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + e.target.id));
+  }), {rootMargin: "-45% 0px -50% 0px"});
+  secs.forEach(s => io.observe(s));
+}
+function onScroll() {
+  const max = document.documentElement.scrollHeight - innerHeight;
+  $("#bar").style.width = (max > 0 ? scrollY / max * 100 : 0) + "%";
+  timelineScroll();
+}
+
 $("#theme").addEventListener("click", () => {
-  const cur = document.documentElement.dataset.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-  const next = cur === "dark" ? "light" : "dark";
+  const next = document.documentElement.dataset.theme === "light" ? "dark" : "light";
   document.documentElement.dataset.theme = next;
   try { localStorage.setItem("theme", next); } catch (e) {}
 });
 
-$("#q").addEventListener("input", e => { query = e.target.value.toLowerCase().trim(); renderWork(); });
-
 const load = u => fetch(u, {cache: "no-cache"}).then(r => { if (!r.ok) throw r.status; return r.json(); });
-load("data.json").catch(() => load("data/portfolio.json")).then(d => {
+load("data.json").catch(() => Promise.all([load("data/portfolio.json"), load("data/site.json")]).then(([a, b]) => Object.assign(a, b))).then(d => {
   d.projects.forEach(p => { if (p.code === undefined) p.code = p.repo ? `https://github.com/${d.github_user}/${p.repo}` : null; });
-  D = d; renderHero(); renderWork(); renderSkills(); renderRest();
+  D = d;
+  renderHero(); renderAbout(); renderProjects(); renderJobs(); renderCase(); renderSkills(); renderRest();
+  navDots(); reveals(); interactions();
+  const words = [...new Set(["SQL", "Python", ...D.projects.flatMap(p => p.stack)])].filter(w => w.length < 18).slice(0, 24);
+  network(words);
+  addEventListener("scroll", onScroll, {passive: true}); onScroll();
   const m = location.hash.match(/^#p\/(.+)$/); if (m) openProject(m[1]);
 });
