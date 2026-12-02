@@ -26,19 +26,18 @@
   },
   "experience": [
     {
-      "role": "Student Data Science Researcher, Remote Care Monitoring",
-      "org": "Healthcare research partner, Toronto",
+      "role": "Data Science Researcher, Remote Care Monitoring",
+      "org": "Toronto Grace Health Centre, Toronto",
       "when": "Sep 2026 – Present",
-      "summary": "False-alarm detection for in-home patient monitoring: separating real cardiac events from noise across 6 device types.",
+      "summary": "Remote care monitoring for older adults across Ontario: home device alerts routed to a 24/7 call centre.",
       "points": [
-        "Python and SQL pipelines for de-identified signal data: timestamp alignment, resampling, filtering and windowing",
-        "Signal-quality scoring, FFT and wavelet features to tell true events from motion artifacts",
-        "Classifiers evaluated with patient-wise splits, prioritising zero missed true alarms"
+        "Co-built the program's first alert-level dataset across 5 device types and turned free-text call-centre notes into an escalation flag, checked against 300 hand-coded records",
+        "Modelling how each client's monthly alert rate shifts after enrolment (rising, falling, flat) and whether escalation differs by trajectory and over time, for a dashboard to program leads",
+        "Mapping what evidence the program needs to prove it helps clients age in place: which indicators exist, which need hospital and ED data linkage, and what closing each gap would cost"
       ],
       "skills": [
-        "Python",
-        "SQL",
-        "Signal processing",
+        "Data quality",
+        "Statistics",
         "Machine learning"
       ]
     },
@@ -155,8 +154,7 @@
         "LLMs & RAG",
         "Automation",
         "Machine learning",
-        "Forecasting",
-        "Signal processing"
+        "Forecasting"
       ]
     },
     {
@@ -169,11 +167,7 @@
       ]
     }
   ],
-  "learning": [
-    "Azure data services & Databricks",
-    "PySpark",
-    "Airflow"
-  ],
+  "learning": [],
   "reflections": [
     {
       "title": "Lead with the answer",
