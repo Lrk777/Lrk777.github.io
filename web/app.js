@@ -35,6 +35,17 @@ const fmtDate = iso => iso ? new Date(iso).toLocaleDateString("en-CA", {year: "n
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 let D;
 
+/* anonymous visit and event counts (GoatCounter: no cookies, no personal data) */
+function analytics() {
+  const code = D.analytics && D.analytics.goatcounter; if (!code) return;
+  const s = document.createElement("script");
+  s.async = true; s.src = "https://gc.zgo.at/count.js"; s.dataset.goatcounter = `https://${code}.goatcounter.com/count`;
+  document.head.append(s);
+}
+function track(name, title) {
+  try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({path: name, title: title || name, event: true}); } catch (e) {}
+}
+
 function toast(t) { const e = $("#toast"); e.textContent = t; e.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.remove("on"), 1800); }
 const liveLabel = p => p.live_label || ((p.live || "").includes("github.io") ? "Live dashboard" : "Project site");
 
@@ -132,6 +143,11 @@ function renderHero() {
   $("#loc").textContent = D.location; $("#school").textContent = D.education.degree.replace("Bachelor of", "B.") + " · York";
   $("#lede").textContent = D.headline + " " + D.status + ".";
   $("#top-gh").href = "https://github.com/" + D.github_user;
+  $("#top-gh").addEventListener("click", () => track("click-github", "GitHub (top bar)"));
+  if (D.resume) for (const id of ["#cta-resume", "#top-resume"]) {
+    const a = $(id); a.hidden = false; a.href = D.resume; a.setAttribute("download", "Lavanya_Kumar_Resume.pdf");
+    a.addEventListener("click", () => track("resume-download", "Resume download"));
+  }
   typer(D.typed_roles);
   const box = $("#id-in");
   if (D.photo) box.append(h("img", {src: D.photo, alt: "Photo of " + D.name}));
@@ -174,12 +190,14 @@ function terminal() {
     contact: () => [`email     ${D.email}`, `linkedin  ${D.linkedin}`, `github    https://github.com/${D.github_user}`],
     sql: () => [["SELECT title, stat FROM projects WHERE featured ORDER BY 1;", "dim"], ...pins.slice().sort((a, b) => a.title.localeCompare(b.title)).map(p => `| ${p.title.padEnd(26)} | ${p.stat.padStart(6)} |`), [`(${pins.length} rows)`, "ok"]],
     theme: () => { $("#theme").click(); return [["Theme switched.", "ok"]]; },
+    resume: () => { if (!D.resume) return [["Resume coming soon.", "dim"]]; track("resume-download", "Resume download"); open(D.resume, "_blank"); return [["Opening my resume (PDF)…", "ok"]]; },
     help: () => [["Commands: " + Object.keys(cmds).concat("open <n>").join("  "), "dim"]],
     clear: () => { out.replaceChildren(); return []; }
   };
   function run(raw, echo = true) {
     const q = raw.trim().toLowerCase(); if (!q) return;
     if (echo) out.append(h("div", {class: "cmd"}, raw));
+    track("terminal-" + q.split(/\s+/)[0], "Terminal: " + q.split(/\s+/)[0]);
     let lines;
     const m = q.match(/^open\s+0?(\d+)$/);
     if (m) { const p = D.projects[+m[1] - 1]; lines = p ? [[`Opening ${p.title}…`, "ok"]] : [["No project with that number.", "dim"]]; if (p) setTimeout(() => openProject(p.slug), 250); }
@@ -188,7 +206,7 @@ function terminal() {
     out.scrollTop = out.scrollHeight;
   }
   $("#term-form").addEventListener("submit", e => { e.preventDefault(); run($("#term-q").value); $("#term-q").value = ""; });
-  $("#term-chips").replaceChildren(...["about", "skills", "projects", "experience", "sql", "contact", "theme", "clear"].map(c => h("button", {type: "button", onclick: () => run(c)}, c)));
+  $("#term-chips").replaceChildren(...["about", "skills", "projects", "experience", "sql", "resume", "contact", "theme", "clear"].map(c => h("button", {type: "button", onclick: () => run(c)}, c)));
   run("about");
 }
 
@@ -282,9 +300,10 @@ function openProject(slug) {
         h("div", {}, h("h4", {}, "Stack"), h("div", {class: "tags"}, ...p.stack.map(s => h("span", {class: "tag"}, s))),
           h("h4", {}, "Skills shown"), h("div", {class: "tags"}, ...p.skills.map(s => h("span", {class: "tag"}, s))),
           h("h4", {}, "Links"), h("div", {class: "btns"},
-            p.live ? h("a", {class: "btn primary", href: p.live, target: "_blank", rel: "noopener"}, "Open " + liveLabel(p).toLowerCase()) : null,
-            p.code ? h("a", {class: "btn ghost", href: p.code, target: "_blank", rel: "noopener"}, "View the code") : null),
+            p.live ? h("a", {class: "btn primary", href: p.live, target: "_blank", rel: "noopener", onclick: () => track("live-" + p.slug, "Opened live: " + p.title)}, "Open " + liveLabel(p).toLowerCase()) : null,
+            p.code ? h("a", {class: "btn ghost", href: p.code, target: "_blank", rel: "noopener", onclick: () => track("code-" + p.slug, "Opened code: " + p.title)}, "View the code") : null),
           p.updated ? h("p", {style: "font:12px var(--mono);color:var(--muted);margin-top:8px"}, "Last updated on GitHub " + fmtDate(p.updated)) : null)))].filter(Boolean));
+  if (!modal.open) track("project-" + slug, "Project: " + p.title);
   if (location.hash !== "#p/" + slug) history.replaceState(null, "", "#p/" + slug);
   if (!modal.open) modal.showModal();
   modal.scrollTop = 0;
@@ -359,24 +378,27 @@ function renderSkills() {
     }
     return box;
   }));
-  $("#learning").textContent = "On my learning plan next: " + D.learning.join(", ") + ".";
+  $("#learning").textContent = D.learning.length ? "On my learning plan next: " + D.learning.join(", ") + "." : "";
+  $("#learning").hidden = !D.learning.length;
 }
 
 /* ---------- education, reflections, contact ---------- */
 function renderRest() {
   $("#edu-main").replaceChildren(h("span", {class: "when"}, D.education.when), h("h3", {}, D.education.degree), h("span", {class: "org"}, D.education.school),
     h("p", {}, "I started in engineering, switched when York introduced the Data Science program, and haven't looked back. My coursework, research and projects all point the same way: real data, a clear question, and a recommendation someone can act on."));
-  $("#edu-side").replaceChildren(h("h4", {}, "Interests"), h("p", {}, D.interests), h("h4", {}, "On my learning plan next"), h("p", {}, D.learning.join(", ")));
+  $("#edu-side").replaceChildren(...[h("h4", {}, "Interests"), h("p", {}, D.interests), D.learning.length ? h("h4", {}, "On my learning plan next") : null, D.learning.length ? h("p", {}, D.learning.join(", ")) : null].filter(Boolean));
   $("#reflect").replaceChildren(...D.reflections.map(r => h("div", {class: "rcard spot reveal"}, h("b", {}, r.title), h("p", {}, r.text))));
   $("#contact-text").textContent = `${D.status}. Based in ${D.location}. Happy to walk you through any project.`;
   const copy = (v, label) => h("button", {class: "act", type: "button", onclick: e => { e.preventDefault(); navigator.clipboard?.writeText(v).then(() => toast(label + " copied")); }}, "Copy");
   const li = D.linkedin.replace(/\/$/, "").split("/").pop();
   $("#ccards").replaceChildren(
-    h("a", {class: "cc", href: "mailto:" + D.email}, h("span", {class: "ic"}, svg(ICON.mail)), h("div", {}, h("small", {}, "Email"), h("b", {}, D.email)), copy(D.email, "Email")),
-    h("a", {class: "cc", href: D.linkedin, target: "_blank", rel: "noopener"}, h("span", {class: "ic"}, svg(ICON.in)), h("div", {}, h("small", {}, "LinkedIn"), h("b", {}, D.name)), h("span", {class: "act"}, "↗")),
-    h("a", {class: "cc", href: "https://github.com/" + D.github_user, target: "_blank", rel: "noopener"}, h("span", {class: "ic"}, svg(ICON.gh)), h("div", {}, h("small", {}, "GitHub"), h("b", {}, D.github_user)), h("span", {class: "act"}, "↗")),
-    h("a", {class: "cc", href: `mailto:${D.email}?subject=${encodeURIComponent("Resume request: " + D.name)}`}, h("span", {class: "ic"}, svg(ICON.doc)), h("div", {}, h("small", {}, "Resume"), h("b", {}, "Request my resume")), h("span", {class: "act"}, "✉")));
-  $("#foot").textContent = `© ${new Date().getFullYear()} ${D.name} · Rebuilt from GitHub every week${D.built ? " · last update " + fmtDate(D.built) : ""}`;
+    h("a", {class: "cc", href: "mailto:" + D.email, onclick: () => track("click-email", "Email")}, h("span", {class: "ic"}, svg(ICON.mail)), h("div", {}, h("small", {}, "Email"), h("b", {}, D.email)), copy(D.email, "Email")),
+    h("a", {class: "cc", href: D.linkedin, target: "_blank", rel: "noopener", onclick: () => track("click-linkedin", "LinkedIn")}, h("span", {class: "ic"}, svg(ICON.in)), h("div", {}, h("small", {}, "LinkedIn"), h("b", {}, D.name)), h("span", {class: "act"}, "↗")),
+    h("a", {class: "cc", href: "https://github.com/" + D.github_user, target: "_blank", rel: "noopener", onclick: () => track("click-github", "GitHub")}, h("span", {class: "ic"}, svg(ICON.gh)), h("div", {}, h("small", {}, "GitHub"), h("b", {}, D.github_user)), h("span", {class: "act"}, "↗")),
+    D.resume
+      ? h("a", {class: "cc", href: D.resume, download: "Lavanya_Kumar_Resume.pdf", onclick: () => track("resume-download", "Resume download")}, h("span", {class: "ic"}, svg(ICON.doc)), h("div", {}, h("small", {}, "Resume"), h("b", {}, "Download my resume (PDF)")), h("span", {class: "act"}, "↓"))
+      : h("a", {class: "cc", href: `mailto:${D.email}?subject=${encodeURIComponent("Resume request: " + D.name)}`}, h("span", {class: "ic"}, svg(ICON.doc)), h("div", {}, h("small", {}, "Resume"), h("b", {}, "Request my resume")), h("span", {class: "act"}, "✉")));
+  $("#foot").textContent = `© ${new Date().getFullYear()} ${D.name} · Rebuilt from GitHub every week${D.built ? " · last update " + fmtDate(D.built) : ""}${D.analytics ? " · Visits are counted anonymously, without cookies" : ""}`;
 }
 
 /* ---------- nav dots, progress ---------- */
@@ -405,7 +427,7 @@ load("data.json").catch(() => Promise.all([load("data/portfolio.json"), load("da
   d.projects.forEach(p => { if (p.code === undefined) p.code = p.repo ? `https://github.com/${d.github_user}/${p.repo}` : null; });
   D = d;
   renderHero(); renderAbout(); renderPipeline(); pipelineAuto(); renderFit(); renderProjects(); renderJobs(); renderCase(); renderSkills(); renderRest();
-  navDots(); reveals(); interactions();
+  navDots(); reveals(); interactions(); analytics();
   const words = [...new Set(["SQL", "Python", "ETL", "dbt", ...D.projects.flatMap(p => p.stack)])].filter(w => w && w.length < 18).slice(0, 26);
   network(words);
   addEventListener("scroll", onScroll, {passive: true}); onScroll();
