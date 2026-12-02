@@ -151,6 +151,18 @@ svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-l
 .btn svg path{stroke:currentColor}
 [hidden]{display:none!important}
 
+/* reflections: before / after */
+.reflect-intro{margin:-4px 0 18px}
+.beforeafter{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+.beforeafter div{padding:18px 20px;border-radius:var(--r);background:var(--card);border:1px solid var(--line)}
+.beforeafter .now{border-color:rgba(79,209,197,.5);background:rgba(79,209,197,.06)}
+.beforeafter small{display:block;font:600 11.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.beforeafter .now small{color:var(--a2)}
+.beforeafter p{margin:0;color:var(--ink2)}
+.beforeafter div:first-child p{text-decoration:line-through;text-decoration-color:rgba(245,100,120,.6)}
+.takeaway{margin:16px 0 0;color:var(--ink2)}
+@media (max-width:960px){.beforeafter{grid-template-columns:1fr}}
+
 /* role fit */
 .fit{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .fitrow{display:grid;grid-template-columns:1fr;gap:8px;padding:20px 22px;border-radius:18px;background:var(--card);border:1px solid var(--line);border-left:3px solid var(--a2);backdrop-filter:blur(12px)}
