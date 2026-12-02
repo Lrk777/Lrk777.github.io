@@ -29,6 +29,8 @@ jobs:
       - name: Screenshot the live dashboards
         run: python shots.py
         continue-on-error: true
+      - name: Print the resume to PDF
+        run: python resume_pdf.py
       - name: Build the site from GitHub data
         run: python build.py
         env:
