@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lavanya Kumar · Resume</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+@page{size:Letter;margin:0.42in 0.5in}
+*{box-sizing:border-box}
+body{margin:0;font:9.3pt/1.27 Inter,"Helvetica Neue",Arial,sans-serif;color:#1d1d24}
+h1{font-size:19pt;letter-spacing:.06em;margin:0;color:#0f4f55}
+.contact{margin:3px 0 8px;font-size:9pt;color:#3c3c48}
+.contact a{color:inherit;text-decoration:none}
+h2{font-size:9.6pt;letter-spacing:.14em;color:#0f4f55;border-bottom:1.2px solid #0f4f55;padding-bottom:2px;margin:8px 0 4px}
+.item{margin:0 0 5px}
+.head{display:flex;justify-content:space-between;gap:12px}
+.head b{font-weight:700}
+.head span{white-space:nowrap;color:#3c3c48}
+.ctx{font-style:italic;color:#4a4a58;margin:1px 0 2px}
+ul{margin:1px 0 0;padding-left:14px}
+li{margin:1px 0}
+strong{font-weight:700}
+.skills p{margin:0 0 2px}
+</style>
+</head>
+<body>
+<h1>LAVANYA KUMAR</h1>
+<p class="contact">Vaughan, ON · <a href="mailto:lavanya.rkumar11@gmail.com">lavanya.rkumar11@gmail.com</a> · <a href="https://www.linkedin.com/in/lavanya-kumar-610a07214/">linkedin.com/in/lavanya-kumar-610a07214</a> · <a href="https://github.com/Lrk777">github.com/Lrk777</a> · <a href="https://lrk777.github.io/">lrk777.github.io</a></p>
+
+<h2>EXPERIENCE</h2>
+<div class="item">
+  <div class="head"><div><b>Toronto Grace Health Centre</b> · Data Science Researcher · Toronto, ON</div><span>Sep 2026 – Present</span></div>
+  <p class="ctx">Remote care monitoring for older adults across Ontario: home device alerts routed to a 24/7 call centre.</p>
+  <ul>
+    <li>Co-built the program’s first alert-level dataset across <strong>5</strong> device types and turned free-text call-centre notes into an escalation flag, checked against <strong>300</strong> hand-coded records</li>
+    <li>Modelling how each client’s monthly alert rate shifts after enrolment (rising, falling, flat) and whether escalation differs by trajectory and over time, for a dashboard to program leads</li>
+    <li>Mapping what evidence the program needs to prove it helps clients age in place: which indicators exist, which need hospital and ED data linkage, and what closing each gap would cost</li>
+  </ul>
+</div>
+<div class="item">
+  <div class="head"><div><b>Forest Group</b> · AI Automation Intern · Vaughan, ON (remote)</div><span>Apr 2026 – Sep 2026</span></div>
+  <p class="ctx">Built AI and workflow tools so staff could find policy answers and route admin requests without manual digging.</p>
+  <ul>
+    <li>Prototyped a policy-search assistant (Python, LLM API, RAG) over 85 internal documents; reworked document chunking and lifted correct-source answers from <strong>68 to 86 of 100</strong> test questions</li>
+    <li>Reviewed the <strong>14</strong> questions it still missed and found <strong>11</strong> came from outdated policy versions; added version metadata and date filters so reviewers can spot stale answers</li>
+    <li>Piloted Power Automate routing for <strong>120 admin requests a week</strong>, cutting manual work from <strong>5 hours to 90 minutes</strong></li>
+  </ul>
+</div>
+<div class="item">
+  <div class="head"><div><b>Themis Intelligence</b> · Data Engineer Intern · Mississauga, ON</div><span>May 2025 – Sep 2025</span></div>
+  <p class="ctx">Prepared the equipment data behind a weekly forecasting dataset, and made it trustworthy.</p>
+  <ul>
+    <li>Built a Python and SQL pipeline merging <strong>52,000</strong> hourly equipment readings from CSV exports and a REST API, standardizing device IDs across <strong>3</strong> sources</li>
+    <li>Investigated <strong>1,040</strong> duplicate timestamps and traced <strong>73%</strong> to the API returning repeated pages; fixed it at the source with pagination checks and idempotent loads, guarded by <strong>10</strong> automated tests</li>
+    <li>Scheduled ingestion and validation, cutting weekly forecasting-data prep from <strong>150 to 25 minutes</strong>; documented recovery steps</li>
+  </ul>
+</div>
+<div class="item">
+  <div class="head"><div><b>Epineuron</b> · Data Analyst Intern · Mississauga, ON</div><span>Apr 2024 – Aug 2024</span></div>
+  <p class="ctx">Turned messy regional healthcare procedure data into monthly reporting and a market-review brief.</p>
+  <ul>
+    <li>Cleaned <strong>12,000</strong> procedure records in Excel, removing 240 duplicates and fixing 18 inconsistent labels, so volumes could be compared fairly across <strong>15</strong> regions</li>
+    <li>Built a 6-metric PivotTable dashboard with a VBA refresh, cutting monthly reporting from <strong>3 hours to 45 minutes</strong> and reconciling to source totals each run</li>
+    <li>Found <strong>3</strong> regions held <strong>41%</strong> of volume but <strong>19%</strong> of providers; wrote a brief separating real volume from unproven demand</li>
+  </ul>
+</div>
+<div class="item">
+  <div class="head"><div><b>York University</b> · Computer Assistant (part-time) · Toronto, ON</div><span>Apr 2023 – Present</span></div>
+  <ul><li>Lab tech support for students and staff: <strong>30+</strong> tickets a week and upkeep of <strong>70+</strong> machines</li></ul>
+</div>
+
+<h2>PROJECTS</h2>
+<div class="item">
+  <div class="head"><div><b>Commercial Insights Workbench</b> · SQL, DuckDB</div></div>
+  <p class="ctx">Can a weekly sales scorecard be trusted when the raw data is messy?</p>
+  <ul>
+    <li>Rebuilt a BI analyst's weekly routine on <strong>5.69M</strong> invoice lines from 2,353 stores: data-quality report, metric dictionary, scorecards</li>
+    <li>Pulled margin from the scorecard after finding <strong>77.6%</strong> of lines lacked cost data; flagged a <strong>25%</strong> duplicate invoice-ID rate</li>
+  </ul>
+</div>
+<div class="item">
+  <div class="head"><div><b>Open Lab Animals Canada</b> · Python, dbt, DuckDB, Streamlit</div></div>
+  <p class="ctx">Canada publishes no machine-readable data on animals used in science. How does it compare?</p>
+  <ul>
+    <li>Turned 15 years of national CCAC reports into a tested open dataset (<strong>30</strong> dbt tests) and a public dashboard; scored Canada <strong>41/100</strong> on a 12-dimension Transparency Index vs <strong>87</strong> for Great Britain</li>
+  </ul>
+</div>
+
+<h2>SKILLS</h2>
+<div class="skills">
+  <p><b>Data:</b> SQL · Python (pandas, scikit-learn) · R · Excel (PivotTables, VBA) · dbt · DuckDB · Git · pytest</p>
+  <p><b>AI &amp; automation:</b> LLM APIs · RAG · Power Automate · REST APIs</p>
+</div>
+
+<h2>EDUCATION</h2>
+<div class="item">
+  <div class="head"><div><b>York University</b> · Bachelor of Data Science (Honours), Computation</div><span>Expected Apr 2027</span></div>
+</div>
+</body>
+</html>
