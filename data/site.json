@@ -187,12 +187,12 @@
     {
       "need": "Privacy & governance",
       "status": "strong",
-      "proof": "Transcripts processed only in the browser; de-identified health data handled methods-only; unreadable rules sent to a person, never guessed."
+      "proof": "Transcripts processed only in the browser; Toronto Grace client data analysed only in its secure environment, with methods shared and no figures; unreadable rules sent to a person, never guessed."
     },
     {
       "need": "Orchestration & CI/CD",
       "status": "working",
-      "proof": "Scheduled pipelines, tests and deploys on GitHub Actions across 6 live apps. Airflow is on my learning plan."
+      "proof": "Scheduled pipelines, tests and deploys on GitHub Actions across 6 live apps, including weekly data refreshes."
     },
     {
       "need": "Containers & services",
@@ -203,11 +203,10 @@
       "need": "AI engineering (RAG, agents)",
       "status": "working",
       "proof": "Forest Group: policy-search assistant over 85 documents, correct-source answers up from 68 to 86 out of 100. York Degree Agent: an assistant limited to 4 tools."
-    },
-    {
-      "need": "Cloud (Azure, Databricks, Spark)",
-      "status": "learning",
-      "proof": "Not in my projects yet; it's next on my learning plan. My pipelines already run in containers and CI, so they're built to move."
     }
-  ]
+  ],
+  "resume": "resume/Lavanya_Kumar_Resume.pdf",
+  "analytics": {
+    "goatcounter": "lrk777"
+  }
 }
