@@ -148,6 +148,9 @@ svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-l
 .pipe-detail li{padding:12px 16px;border-radius:12px;background:rgba(139,124,255,.07);border-left:3px solid var(--a2);color:var(--ink2);animation:fadeup .4s ease both}
 .pipe-detail li:nth-child(2){animation-delay:.08s}.pipe-detail li:nth-child(3){animation-delay:.16s}
 
+.btn svg path{stroke:currentColor}
+[hidden]{display:none!important}
+
 /* role fit */
 .fit{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .fitrow{display:grid;grid-template-columns:1fr;gap:8px;padding:20px 22px;border-radius:18px;background:var(--card);border:1px solid var(--line);border-left:3px solid var(--a2);backdrop-filter:blur(12px)}
