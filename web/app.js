@@ -388,6 +388,14 @@ function renderRest() {
     h("p", {}, "I started in engineering, switched when York introduced the Data Science program, and haven't looked back. My coursework, research and projects all point the same way: real data, a clear question, and a recommendation someone can act on."));
   $("#edu-side").replaceChildren(...[h("h4", {}, "Interests"), h("p", {}, D.interests), D.learning.length ? h("h4", {}, "On my learning plan next") : null, D.learning.length ? h("p", {}, D.learning.join(", ")) : null].filter(Boolean));
   $("#reflect").replaceChildren(...D.reflections.map(r => h("div", {class: "rcard spot reveal"}, h("b", {}, r.title), h("p", {}, r.text))));
+  const X = D.reflection_extra;
+  if (X && !$(".beforeafter")) {
+    $("#reflect").before(h("p", {class: "sub reflect-intro"}, X.intro));
+    $("#reflect").after(
+      h("p", {class: "takeaway"}, X.example),
+      h("div", {class: "beforeafter"}, h("div", {}, h("small", {}, "How I used to write it"), h("p", {}, X.before)), h("div", {class: "now"}, h("small", {}, "How I write it now"), h("p", {}, X.after))),
+      h("p", {class: "takeaway"}, h("b", {}, "What I'm taking with me: "), X.takeaway));
+  }
   $("#contact-text").textContent = `${D.status}. Based in ${D.location}. Happy to walk you through any project.`;
   const copy = (v, label) => h("button", {class: "act", type: "button", onclick: e => { e.preventDefault(); navigator.clipboard?.writeText(v).then(() => toast(label + " copied")); }}, "Copy");
   const li = D.linkedin.replace(/\/$/, "").split("/").pop();
