@@ -163,6 +163,12 @@ svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-l
 .takeaway{margin:16px 0 0;color:var(--ink2)}
 @media (max-width:960px){.beforeafter{grid-template-columns:1fr}}
 
+/* main menu */
+.toplinks{display:flex;gap:4px;align-items:center;margin:0 auto;padding:5px;border-radius:14px;background:var(--card);border:1px solid var(--line);backdrop-filter:blur(12px)}
+.toplinks a{font:600 13.5px var(--sans);padding:8px 13px;border-radius:10px;text-decoration:none;color:var(--ink2);transition:background .2s,color .2s}
+.toplinks a:hover{background:var(--a1);color:#fff}
+@media (max-width:1100px){.toplinks{display:none}}
+
 /* role fit */
 .fit{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .fitrow{display:grid;grid-template-columns:1fr;gap:8px;padding:20px 22px;border-radius:18px;background:var(--card);border:1px solid var(--line);border-left:3px solid var(--a2);backdrop-filter:blur(12px)}
