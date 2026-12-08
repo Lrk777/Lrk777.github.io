@@ -210,7 +210,7 @@
     "goatcounter": "lrk777"
   },
   "reflection_extra": {
-    "intro": "The biggest thing I've learned this year is that good analysis is wasted if the writing around it is weak. I used to treat writing as the last step. Now I plan it from the start.",
+    "intro": "This term's communication course changed how I present my work more than any technical class did. The biggest lesson: good analysis is wasted if the writing around it is weak. I used to treat writing as the last step. Now I plan it from the start. These are the skills I found most valuable, and the ones I'm taking with me into every project and interview.",
     "example": "Here's the kind of change I mean, using the grocery project:",
     "before": "This project uses Statistics Canada Table 18-10-0245-01 to build a SQL star schema...",
     "after": "Ontario's weekly basket rose 16.4%. Five swaps save $501 a year.",
